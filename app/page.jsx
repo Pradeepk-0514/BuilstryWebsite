@@ -25,7 +25,7 @@ export default function HomePage() {
     </section>
 
     <section id="about" className="light-section home-ideas-section" aria-labelledby="home-ideas-title">
-      <Reveal>
+      <Reveal className="home-ideas-reveal">
         <div className="home-ideas-copy">
           <p className="home-ideas-eyebrow">OUR CAPABILITIES</p>
           <h2 id="home-ideas-title" className="home-ideas-title">
