@@ -24,7 +24,27 @@ export default function HomePage() {
       </div>
     </section>
 
-    <section id="about" className="light-section split-section"><Reveal><p className="eyebrow dark">OUR CAPABILITIES</p><h2 className="editorial-heading ideas-heading"><span>IDEAS GET</span><span>STRONGER WHEN</span><span>THE LOOP</span><span className="heading-accent">STAYS OPEN.</span></h2></Reveal><Reveal delay={.1}><p className="large-copy">We are a team of strategists, designers, technologists and builders. We turn ambiguity into useful direction, then turn direction into work people can use.</p><p className="muted-copy">From the first question to the final system, we keep the right people in the room.</p></Reveal></section>
+    <section id="about" className="light-section home-ideas-section" aria-labelledby="home-ideas-title">
+      <Reveal>
+        <div className="home-ideas-copy">
+          <p className="home-ideas-eyebrow">OUR CAPABILITIES</p>
+          <h2 id="home-ideas-title" className="home-ideas-title">
+            <span>IDEAS GET</span>
+            <span>STRONGER</span>
+            <span>WHEN</span>
+            <span>THE LOOP</span>
+            <span className="home-ideas-accent">STAYS OPEN.</span>
+          </h2>
+        </div>
+      </Reveal>
+      <div className="home-ideas-artwork-wrap">
+        <img
+          className="home-ideas-artwork"
+          src="/assets/home-ideas-ecosystem.png"
+          alt="Builstry ecosystem diagram connecting industry solutions, business growth, and innovation."
+        />
+      </div>
+    </section>
 
     <CapabilitiesScroll />
 
