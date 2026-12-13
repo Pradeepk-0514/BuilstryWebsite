@@ -1,6 +1,7 @@
 import Link from "../components/RouterLink";
 import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import Reveal from "../components/Reveal";
+import ThreePillarsVideo from "../components/ThreePillarsVideo";
 import CubeStructure from "../components/CubeStructure";
 import CapabilitiesScroll from "../components/CapabilitiesScroll";
 import ImpactStats from "../components/ImpactStats";
@@ -26,24 +27,23 @@ export default function HomePage() {
 
     <section id="about" className="light-section home-ideas-section" aria-labelledby="home-ideas-title">
       <Reveal className="home-ideas-reveal">
-        <div className="home-ideas-copy">
-          <p className="home-ideas-eyebrow">OUR CAPABILITIES</p>
-          <h2 id="home-ideas-title" className="home-ideas-title">
-            <span>IDEAS GET</span>
-            <span>STRONGER</span>
-            <span>WHEN</span>
-            <span>THE LOOP</span>
-            <span className="home-ideas-accent">STAYS OPEN.</span>
-          </h2>
+        <div className="home-ideas-header">
+          <div className="home-ideas-copy">
+            <p className="home-ideas-eyebrow">OUR CAPABILITIES</p>
+            <h2 id="home-ideas-title" className="home-ideas-title">
+              <span>IDEAS GET</span>
+              <span>STRONGER</span>
+              <span>WHEN</span>
+              <span>THE LOOP</span>
+              <span className="home-ideas-accent">STAYS OPEN.</span>
+            </h2>
+          </div>
+          <p className="home-ideas-lede">
+            Scroll through the walkthrough to see how our three engines connect in one continuous loop.
+          </p>
         </div>
       </Reveal>
-      <div className="home-ideas-artwork-wrap">
-        <img
-          className="home-ideas-artwork"
-          src="/assets/home-ideas-ecosystem.png"
-          alt="Builstry ecosystem diagram connecting industry solutions, business growth, and innovation."
-        />
-      </div>
+      <ThreePillarsVideo />
     </section>
 
     <CapabilitiesScroll />
