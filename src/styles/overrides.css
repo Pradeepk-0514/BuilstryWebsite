@@ -1,0 +1,3293 @@
+/* Targeted fixes for documented live-site defects without altering visual identity */
+
+html,
+body {
+  overflow-x: clip;
+  scroll-behavior: auto;
+}
+
+/* Remove redundant micro-filter on large looping video to avoid per-frame filter layer repaints */
+.wndii-block video,
+body.ios .wndii-block video,
+body.ipad .wndii-block video,
+body.firefox .wndii-block video,
+body.windows .wndii-block video {
+  filter: none;
+}
+
+/* Pause infinite ambient animations whenever their container is scrolled off-screen */
+.is-offscreen .yoga,
+.is-offscreen .mp-hero-scroll-track {
+  animation-play-state: paused;
+}
+
+/* Promote actively scrubbed sticky panels without forcing layout repaints */
+.mp-hero-body,
+.we-optimize {
+  backface-visibility: hidden;
+}
+
+/* Fix tight tracking causing words to touch in small Cookies Policy headings */
+.cookies .wysiwyg-editor h2,
+.cookies .wysiwyg-editor h2 strong {
+  letter-spacing: -0.02em;
+  word-spacing: 0.08em;
+}
+
+/* Semantic button support for footer Cookie Settings trigger */
+button.gdpr_settings {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  text-align: left;
+}
+
+/* Accessible focus-visible indicators */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+.nl-navbar a:focus-visible,
+.nl-navbar button:focus-visible,
+.we-optimize a:focus-visible,
+.we-optimize button:focus-visible,
+.testimonials-outer a:focus-visible,
+.testimonials-outer button:focus-visible,
+.mp-footer a:focus-visible,
+.mp-footer button:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+.audit-input:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+/* Ensure GSAP-driven sections remain crisp and avoid FOUC */
+.section-prlx {
+  opacity: 1;
+}
+
+/* Ensure error-field positions validation icon relative to .form-field */
+.form-field {
+  position: relative;
+}
+
+/* Ensure Swiper wrapper displays cleanly inside React */
+.testimonials-container .swiper-wrapper {
+  display: flex;
+}
+
+/* Pinned 3-stage left-to-right arrow choreography in "We Optimize What Already Works" */
+.we-optimize-body {
+  height: 330vh;
+}
+
+.we-optimize {
+  position: sticky;
+  float: none;
+  display: block;
+  top: var(--we-opt-sticky-top, 0px);
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  transform-origin: 50% 0%;
+}
+
+@media (orientation: portrait) {
+  .we-optimize-body {
+    height: 270vh;
+  }
+}
+
+@media (orientation: landscape) {
+
+  .we-opt-path,
+  .we-opt-path-arrow {
+    aspect-ratio: 560 / 240;
+    width: 42.3em;
+    bottom: -15em;
+    left: 6em;
+  }
+
+  body.lv .we-opt-path,
+  body.lv .we-opt-path-arrow {
+    width: 42.3em;
+    bottom: -15em;
+    left: 17em;
+    transform: none;
+  }
+}
+
+.no-need li {
+  --start-delay: 0s;
+}
+
+.optimize-services li {
+  --start-delay: 0.05s;
+}
+
+/* ============================================================================
+   Builstry colour theme tokens
+   ============================================================================ */
+:root {
+  --ink: #1C1D23;
+  --ink-deep: #1C1D23;
+  --paper: #F7F4E9;
+  --ivory: #F7F4E9;
+  --red: #FF1724;
+  --red-soft: #FF1724;
+  --fg-red: #1C1D23;
+  --lime: #C5EB22;
+  --violet: #9139D5;
+  --violet-soft: #9139D5;
+  --violet-art: #9139D5;
+  --taupe: #F7F4E966;
+  --border-ink-soft: #1C1D2330;
+  --border-light-soft: #F7F4E944;
+  --border-light-muted: #F7F4E940;
+  --backdrop-dark: #1C1D2399;
+}
+
+/* Preloader 3-wave palette: ink, lime, violet */
+.pbg-1::after,
+.pbg svg {
+  fill: var(--ink);
+  background-color: var(--ink);
+}
+
+.pbg-1::after {
+  background-color: var(--ink);
+}
+
+.pbg-2 svg {
+  fill: var(--lime);
+}
+
+.pbg-3 svg {
+  fill: var(--violet);
+}
+
+/* Floating navbar default states */
+.nl-navbar {
+  background: var(--ink);
+}
+
+.nl-echo {
+  background: var(--lime);
+}
+
+.nl-logo .head-logo {
+  color: var(--paper);
+}
+
+.nl-menu-btn {
+  background: var(--paper);
+  color: var(--ink);
+  --nl-menu-fill: var(--lime);
+  --nl-menu-txt-hover: var(--ink-deep);
+  --nl-menu-border-c: var(--paper);
+}
+
+.nl-label-menu {
+  color: var(--ink);
+}
+
+.nl-navbar.nl-open .nl-menu-btn {
+  background: var(--lime);
+  color: var(--ink-deep);
+  --nl-menu-fill: var(--ivory);
+  --nl-menu-txt-hover: var(--ink);
+  --nl-menu-border-c: var(--lime);
+}
+
+.nl-lang-list li a {
+  color: var(--paper);
+  background: transparent;
+  --nl-lang-fill: var(--lime);
+  --nl-lang-txt-hover: var(--ink-deep);
+}
+
+.nl-lang-border {
+  border-color: var(--taupe);
+}
+
+.nl-navbar.nl-open .nl-lang-list li:not(.act) a {
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.nl-navbar.nl-open .nl-lang-list li:not(.act) a .nl-lang-border {
+  border-color: var(--ivory);
+}
+
+.nl-audit-btn {
+  background: var(--paper);
+  color: var(--ink);
+  --nl-audit-fill: var(--lime);
+  --nl-audit-txt-hover: var(--ink-deep);
+  --nl-audit-border-c: var(--paper);
+}
+
+.nl-navbar.nl-open .nl-audit-btn {
+  background: var(--lime);
+  color: var(--ink-deep);
+  --nl-audit-fill: var(--ivory);
+  --nl-audit-txt-hover: var(--ink);
+  --nl-audit-border-c: var(--lime);
+}
+
+.nl-nav-list li {
+  border-top-color: var(--border-light-muted);
+}
+
+.nl-nav-list li a {
+  color: var(--paper);
+  transition: color 0.2s ease;
+}
+
+.nl-nav-list li a:hover {
+  color: var(--lime);
+}
+
+.nl-nav-list .squiggle path {
+  stroke: var(--lime);
+}
+
+/* Primary & secondary CTAs: ink -> lime hover */
+.mp-hero-cta {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.mp-hero-cta-border {
+  border-color: var(--ink);
+}
+
+.mp-hero-cta-bg>span {
+  background: var(--lime);
+}
+
+.mp-hero-cta-txt>span::after {
+  color: var(--ink-deep);
+}
+
+@media (pointer: fine) {
+  .mp-hero-cta:hover {
+    background: var(--ink);
+  }
+}
+
+.burst-line {
+  stroke: var(--red);
+}
+
+/* Challenges cards: subtle ivory surface with repeating pillar hover strokes */
+.mss-card-wrap {
+  background-color: var(--ivory);
+}
+
+.mss-card:nth-of-type(5n+3) .mss-card-hover svg path {
+  stroke: var(--red);
+}
+
+.mss-card:nth-of-type(5n+5) .mss-card-hover svg path {
+  stroke: var(--violet);
+}
+
+/* We Optimize section: dark ink surface, lime headline & arrow, ivory copy */
+.we-optimize-2 {
+  background-color: var(--ink);
+}
+
+.we-optimize-wrap {
+  color: var(--lime);
+}
+
+.we-opt-path svg.orange-stroke path,
+.we-opt-path-arrow svg.orange-stroke path {
+  stroke: var(--lime) !important;
+}
+
+.no-need,
+.optimize-services {
+  color: var(--ivory);
+}
+
+/* How It Works cards: dark surface with pillar accents */
+.hiw-card-body {
+  background-color: var(--ink-deep);
+}
+
+.hiw-card-desc,
+.hiw-card-content::after {
+  color: var(--ivory);
+}
+
+.hiw-card-wrap:nth-child(1) .hiw-head {
+  color: var(--red-soft);
+}
+
+.hiw-card-wrap:nth-child(2) .hiw-head {
+  color: var(--lime);
+}
+
+.hiw-card-wrap:nth-child(3) .hiw-head {
+  color: var(--violet-soft);
+}
+
+.hiw-card-wrap:nth-child(4) .hiw-head {
+  color: var(--lime);
+}
+
+.hiw-card-wrap:nth-child(1) .hiw-fader svg path {
+  stroke: var(--red);
+}
+
+.hiw-card-wrap:nth-child(2) .hiw-fader svg path {
+  stroke: var(--lime);
+}
+
+.hiw-card-wrap:nth-child(3) .hiw-fader svg path {
+  stroke: var(--violet);
+}
+
+.hiw-card-wrap:nth-child(4) .hiw-fader svg path {
+  stroke: var(--lime);
+}
+
+/* Who It's For cards: default ivory-on-ink (reference .card), hover flips to pillar colour */
+.wif-card-body {
+  background-color: var(--ink);
+  color: var(--ivory);
+  transition: transform 0.8s var(--ease-spring-mini), background-color 0.28s, color 0.28s;
+}
+
+@media (pointer: fine) {
+
+  .wif-card-wrap:nth-child(1):hover .wif-card-body,
+  .wif-card-wrap:nth-child(5):hover .wif-card-body {
+    background-color: var(--red);
+    color: var(--fg-red);
+  }
+
+  .wif-card-wrap:nth-child(2):hover .wif-card-body,
+  .wif-card-wrap:nth-child(4):hover .wif-card-body {
+    background-color: var(--lime);
+    color: var(--ink);
+  }
+
+  .wif-card-wrap:nth-child(3):hover .wif-card-body {
+    background-color: var(--violet);
+    color: var(--ivory);
+  }
+}
+
+/* Why Not Internally underlines cycling reference pillar accents on light paper */
+.wndii-item:nth-child(1) .wndii-underline svg path,
+.wndii-item:nth-child(4) .wndii-underline svg path {
+  stroke: var(--red);
+}
+
+.wndii-item:nth-child(2) .wndii-underline svg path,
+.wndii-item:nth-child(5) .wndii-underline svg path {
+  stroke: var(--lime);
+}
+
+.wndii-item:nth-child(3) .wndii-underline svg path {
+  stroke: var(--violet);
+}
+
+/* Who We Are: violet heading & arrow on light paper for AA contrast (4.94:1) */
+.wa-block h3 {
+  color: var(--violet);
+}
+
+.wa-name {
+  color: var(--ivory);
+}
+
+.wa-path svg.orange-stroke path,
+.wa-arrow svg.orange-stroke path {
+  stroke: var(--violet) !important;
+}
+
+/* Testimonials: dark ink section, lime heading, repeating pillar cards */
+.testimonials-outer-2 {
+  background-color: var(--ink);
+}
+
+.testimonials-wrap {
+  color: var(--lime);
+}
+
+.testimonials-card:nth-child(2) .testimonials-card-wrap,
+.testimonials-card:nth-child(5) .testimonials-card-wrap {
+  background: var(--red);
+}
+
+.testimonials-card:nth-child(2) .testimonials-card__name,
+.testimonials-card:nth-child(2) .testimonials-card__role,
+.testimonials-card:nth-child(2) .testimonials-card__indicator,
+.testimonials-card:nth-child(2) .testimonials-card__number,
+.testimonials-card:nth-child(5) .testimonials-card__name,
+.testimonials-card:nth-child(5) .testimonials-card__role,
+.testimonials-card:nth-child(5) .testimonials-card__indicator,
+.testimonials-card:nth-child(5) .testimonials-card__number {
+  color: var(--fg-red);
+}
+
+.testimonials-card:nth-child(3) .testimonials-card-wrap {
+  background: var(--lime);
+}
+
+.testimonials-card:nth-child(3) .testimonials-card__name,
+.testimonials-card:nth-child(3) .testimonials-card__role,
+.testimonials-card:nth-child(3) .testimonials-card__indicator,
+.testimonials-card:nth-child(3) .testimonials-card__number {
+  color: var(--ink);
+}
+
+.testimonials-card:nth-child(4) .testimonials-card-wrap {
+  background: var(--violet);
+}
+
+.testimonials-card:nth-child(4) .testimonials-card__name,
+.testimonials-card:nth-child(4) .testimonials-card__role,
+.testimonials-card:nth-child(4) .testimonials-card__indicator,
+.testimonials-card:nth-child(4) .testimonials-card__number {
+  color: var(--ivory);
+}
+
+/* Prefooter CTA border */
+.prefooter-cta .mp-hero-cta-border {
+  border-color: var(--ink);
+}
+
+/* Footer: ink background, paper copy, lime logo/hover/CTA (matches reference footer) */
+.mp-footer {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.mpf-logo {
+  color: var(--lime);
+}
+
+.mpf-link {
+  color: var(--paper);
+  transition: color 0.2s ease;
+}
+
+.mpf-link:hover {
+  color: var(--lime);
+}
+
+.mp-footer .squiggle path {
+  stroke: var(--lime);
+}
+
+.mpf-footer-cta {
+  background: transparent;
+  color: var(--lime);
+}
+
+.mpf-footer-cta .mp-hero-cta-border {
+  border-color: var(--lime);
+}
+
+.mpf-footer-cta .mp-hero-cta-bg>span {
+  background: var(--lime);
+}
+
+.mpf-footer-cta .mp-hero-cta-txt>span::after {
+  color: var(--ink-deep);
+}
+
+/* Contacts page link underline & squiggle on light paper */
+.contacts-link::after {
+  background: var(--violet);
+}
+
+.contacts-intro-block .squiggle path {
+  stroke: var(--violet);
+}
+
+/* Request an Audit form button hover matching reference .cta:hover */
+.audit-submit-btn {
+  background: var(--ink);
+  color: var(--ivory);
+  --audit-submit-fill: var(--lime);
+  --audit-submit-txt-hover: var(--ink-deep);
+}
+
+.audit-submit-border {
+  border-color: var(--ink);
+}
+
+/* Cookie Banner buttons & active toggle states */
+.c-b-btn {
+  background-color: var(--ink);
+  color: var(--ivory);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.c-b-btn:hover {
+  background-color: var(--lime);
+  color: var(--ink-deep);
+}
+
+.c-b-toggle input:checked+.c-b-slider {
+  background-color: var(--violet);
+}
+
+/* ============================================================================
+   Builstry Hero 3D Pillars Integration + Responsive Layout & Activity Overlays
+   ============================================================================ */
+.mainpage-hero {
+  display: flow-root;
+  float: none;
+}
+
+.builstry-hero-pin-wrap {
+  position: relative;
+  width: 100%;
+  height: 225vh;
+  float: none;
+  z-index: 2;
+}
+
+.mainpage-hero>.sub-section {
+  position: relative;
+  z-index: 3;
+  clear: both;
+}
+
+.builstry-hero-body {
+  position: sticky;
+  top: 0;
+  float: none;
+  height: var(--viewport-height);
+  min-height: 540px;
+}
+
+/* Let GSAP entrance timeline drive hero text/CTAs without CSS transition conflicts */
+.builstry-hero-left .h1-line,
+.builstry-hero-left .hero-sub-line,
+.builstry-hero-left .mp-hero-btn {
+  transition: none;
+  transform: none;
+  opacity: 1;
+}
+
+.builstry-hero-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2vw;
+  width: 100%;
+  height: 100%;
+  padding-right: 3vw;
+  box-sizing: border-box;
+}
+
+.builstry-hero-left {
+  flex: 0 0 auto;
+  max-width: 44%;
+  padding-top: 3.5em;
+}
+
+.builstry-pillar-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+  margin-bottom: 1.1em;
+}
+
+.builstry-pillar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+  padding: 0.36em 0.85em;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  background: rgba(56, 39, 31, 0.07);
+  color: var(--ink);
+  border: 1px solid rgba(56, 39, 31, 0.16);
+  transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.builstry-pillar-pill.is-active {
+  background: var(--ink);
+  color: var(--ivory);
+  border-color: var(--ink);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.builstry-pillar-pill.is-dimmed {
+  opacity: 0.45;
+}
+
+.builstry-pillar-dot {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.builstry-hero-ctas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9em;
+  margin-left: calc(var(--lft-x4) - var(--lft-x2));
+}
+
+.builstry-hero-ctas .mp-hero-cta {
+  margin-left: 0;
+}
+
+.builstry-secondary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.15em 1.55em;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.builstry-secondary-cta:hover {
+  background: var(--lime);
+  color: var(--ink-deep);
+  border-color: var(--ink);
+}
+
+.builstry-hero-visual {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  flex: 1 1 54%;
+  max-width: 56%;
+  width: auto;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.builstry-hero-art-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1672 / 941;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.builstry-hero-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  filter: drop-shadow(0 20px 32px rgba(56, 39, 31, 0.14));
+}
+
+/* Subtle per-pillar radial spotlights behind the 3D pillars */
+.builstry-aura {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.25;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.builstry-aura-tech {
+  width: 30%;
+  height: 56%;
+  left: 8%;
+  top: 26%;
+  background: radial-gradient(circle, rgba(255, 0, 0, 0.22) 0%, rgba(255, 0, 0, 0) 70%);
+}
+
+.builstry-aura-growth {
+  width: 32%;
+  height: 62%;
+  left: 34%;
+  top: 16%;
+  background: radial-gradient(circle, rgba(194, 223, 10, 0.32) 0%, rgba(194, 223, 10, 0) 70%);
+}
+
+.builstry-aura-edtech {
+  width: 30%;
+  height: 56%;
+  left: 62%;
+  top: 26%;
+  background: radial-gradient(circle, rgba(139, 53, 206, 0.24) 0%, rgba(139, 53, 206, 0) 70%);
+}
+
+/* Layered interactive overlays anchored to pillar coordinates */
+.builstry-pillar-layer {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.builstry-layer-tech {
+  left: 9%;
+  top: 27%;
+  width: 14%;
+  height: 20%;
+}
+
+.builstry-tech-gear {
+  width: 44%;
+  height: auto;
+  position: absolute;
+  left: 4%;
+  top: 42%;
+}
+
+.builstry-code-pulse {
+  position: absolute;
+  right: 8%;
+  top: 8%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 34%;
+}
+
+.builstry-code-pulse span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 248, 236, 0.72);
+  animation: builstry-code-blink 2.2s ease-in-out infinite;
+}
+
+.builstry-code-pulse span:nth-child(2) {
+  width: 72%;
+  animation-delay: 0.35s;
+}
+
+.builstry-code-pulse span:nth-child(3) {
+  width: 86%;
+  animation-delay: 0.7s;
+}
+
+@keyframes builstry-code-blink {
+
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.builstry-layer-growth {
+  left: 53%;
+  top: 6%;
+  width: 18%;
+  height: 22%;
+}
+
+.builstry-growth-chart-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.builstry-growth-metric {
+  position: absolute;
+  top: -12%;
+  right: 2%;
+  padding: 0.2em 0.55em;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  background: var(--lime);
+  color: var(--ink-deep);
+  box-shadow: 0 4px 12px rgba(56, 39, 31, 0.16);
+}
+
+.builstry-layer-edtech {
+  left: 78%;
+  top: 22%;
+  width: 13%;
+  height: 24%;
+}
+
+.builstry-edtech-cap {
+  width: 46%;
+  height: auto;
+  position: absolute;
+  top: 12%;
+  left: 16%;
+}
+
+.builstry-edtech-spark {
+  width: 24%;
+  height: auto;
+  position: absolute;
+  bottom: 10%;
+  right: 12%;
+}
+
+/* Transparent glass orbit ring connecting all three pillars */
+.builstry-orbit-overlay {
+  position: absolute;
+  z-index: 4;
+  left: 5%;
+  top: 48%;
+  width: 90%;
+  height: 44%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.builstry-orbit-sweep {
+  animation: builstry-orbit-flow 7s linear infinite;
+}
+
+@keyframes builstry-orbit-flow {
+  from {
+    stroke-dashoffset: 1840;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.is-offscreen .builstry-code-pulse span,
+.is-offscreen .builstry-orbit-sweep {
+  animation-play-state: paused;
+}
+
+/* Tablet breakpoint (768px - 1023px) */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .builstry-hero-pin-wrap {
+    height: 185vh;
+  }
+
+  .builstry-hero-left {
+    max-width: 47%;
+    padding-left: var(--content-margins);
+  }
+
+  .builstry-hero-visual {
+    flex: 1 1 51%;
+    max-width: 51%;
+  }
+
+  .builstry-hero-ctas {
+    margin-left: 0;
+  }
+}
+
+/* Mobile & Portrait breakpoint (<= 767px or portrait) */
+@media (max-width: 767px),
+(orientation: portrait) {
+  .builstry-hero-pin-wrap {
+    height: auto;
+  }
+
+  .builstry-hero-body {
+    height: auto;
+    min-height: 100svh;
+    position: relative;
+  }
+
+  .builstry-hero-inner {
+    position: relative;
+    inset: auto;
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+  }
+
+  .builstry-hero-grid {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    height: auto;
+    overflow: visible;
+    padding: 5.5em 4vw 3em;
+    gap: 1.5em;
+  }
+
+  .builstry-hero-left {
+    order: 2;
+    max-width: 100%;
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .builstry-pillar-pills {
+    order: 1;
+    margin-bottom: 0.9em;
+  }
+
+  .builstry-hero-left .mp-hero-heading {
+    order: 2;
+    margin-bottom: 0.25em;
+  }
+
+  .builstry-hero-left .mp-hero-sub {
+    order: 3;
+    margin-bottom: 1.1em;
+  }
+
+  .builstry-hero-ctas {
+    position: relative;
+    order: 4;
+    margin-left: 0;
+    margin-top: 0.2em;
+    margin-bottom: 0;
+  }
+
+  .builstry-hero-ctas .mp-hero-cta {
+    transform: none;
+  }
+
+  .builstry-hero-visual {
+    order: 1;
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .builstry-growth-metric {
+    font-size: 0.55rem;
+  }
+
+  .mp-hero-scroll {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .builstry-code-pulse span,
+  .builstry-orbit-sweep {
+    animation: none !important;
+  }
+}
+
+/* First-load Builstry preloader: reference artwork with independent mark and word motion. */
+.builstry-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #08080a;
+  opacity: 1;
+  animation: builstry-preloader-exit 500ms ease 3s forwards;
+}
+
+.builstry-preloader__lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, .55vw, 8px);
+  white-space: nowrap;
+}
+
+.builstry-preloader__mark,
+.builstry-preloader__word {
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: hidden;
+}
+
+.builstry-preloader__mark {
+  width: clamp(68px, 8vw, 96px);
+  aspect-ratio: 137 / 166;
+  filter: drop-shadow(0 0 5px rgba(145, 57, 213, .22));
+  animation: builstry-mark-spin 1.3s cubic-bezier(.2, .75, .2, 1) both;
+  transform-origin: center;
+  will-change: transform, filter, opacity;
+}
+
+.builstry-preloader__word {
+  width: clamp(210px, 29vw, 380px);
+  aspect-ratio: 388 / 132;
+  opacity: 0;
+  animation: builstry-word-glide 1.35s cubic-bezier(.16, .8, .24, 1) .14s forwards;
+  will-change: transform, opacity;
+}
+
+.builstry-preloader__mark img,
+.builstry-preloader__word img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.builstry-preloader__mark::after,
+.builstry-preloader__word::after {
+  content: "";
+  position: absolute;
+  inset: -15% auto -15% -55%;
+  width: 35%;
+  transform: skewX(-24deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .58), transparent);
+  animation: builstry-part-shimmer .9s ease 1.35s forwards;
+  pointer-events: none;
+}
+
+.builstry-preloader__mark::after {
+  animation-delay: 1.15s;
+}
+
+@keyframes builstry-mark-spin {
+  0% {
+    transform: rotate(-180deg) scale(.8);
+    filter: blur(12px) drop-shadow(0 0 0 transparent);
+    opacity: .25;
+  }
+
+  72% {
+    filter: blur(0) drop-shadow(0 0 5px rgba(145, 57, 213, .22));
+  }
+
+  100% {
+    transform: rotate(0) scale(1);
+    filter: blur(0) drop-shadow(0 0 5px rgba(145, 57, 213, .22));
+    opacity: 1;
+  }
+}
+
+@keyframes builstry-word-glide {
+  0% {
+    transform: translateX(100vw);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes builstry-part-shimmer {
+  0% {
+    left: -55%;
+  }
+
+  100% {
+    left: 145%;
+  }
+}
+
+@keyframes builstry-preloader-exit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .builstry-preloader__lockup {
+    gap: 3px;
+  }
+
+  .builstry-preloader__mark {
+    width: clamp(55px, 17vw, 72px);
+  }
+
+  .builstry-preloader__word {
+    width: min(63vw, 270px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .builstry-preloader__mark,
+  .builstry-preloader__word,
+  .builstry-preloader__mark::after,
+  .builstry-preloader__word::after,
+  .builstry-preloader {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
+
+/* Mirano: commercially permitted freebie files included under public/fonts. */
+@font-face {
+  font-family: "Mirano";
+  src: url("/fonts/Mirano-Light.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mirano";
+  src: url("/fonts/Mirano-LightItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+}
+
+:root {
+  --font-serif: "Clash Display", Arial, sans-serif;
+}
+
+.instrument-serif-regular,
+.poppins-bold,
+.poppins-extrabold {
+  font-family: "Mirano", Arial, sans-serif;
+}
+
+.nl-logo .head-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .17em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.builstry-nav-lockup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .17em;
+  font-family: "Mirano", Arial, sans-serif;
+  font-size: 1em;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .015em;
+  color: currentColor;
+}
+
+.builstry-nav-lockup__mark {
+  display: block;
+  height: 1.45em;
+  width: auto;
+  object-fit: contain;
+}
+
+.builstry-nav-lockup__word {
+  font-family: "Mirano", Arial, sans-serif;
+  font-size: 1.02em;
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+
+/* Loading lockup word is actual Mirano text, independent from the reference B artwork. */
+.builstry-preloader__word {
+  width: auto;
+  aspect-ratio: auto;
+  overflow: visible;
+  color: #fff;
+  font-family: "Mirano", Arial, sans-serif;
+  font-size: clamp(37px, 5vw, 61px);
+  font-weight: 500;
+  line-height: .95;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .builstry-preloader__word {
+    font-size: clamp(31px, 8vw, 44px);
+  }
+}
+
+:root {
+  --cookie-consent-font-family: "Mirano", Arial, sans-serif;
+}
+
+
+/* Particle canvas stays in the loader only; Mirano is reserved for brand/navigation/headings. */
+.builstry-preloader__lockup {
+  width: min(88vw, 480px);
+  aspect-ratio: 600 / 180;
+  overflow: visible;
+}
+
+.builstry-particle-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+:root {
+  --font-serif: "Clash Display", Arial, sans-serif;
+  --cookie-consent-font-family: "Clash Display", Arial, sans-serif;
+}
+
+/* Mirano is intentionally reserved for primary typography and high-salience UI. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.instrument-serif-regular,
+.poppins-bold,
+.poppins-extrabold,
+.nl-navbar,
+.nl-navbar *,
+.builstry-nav-lockup,
+.builstry-preloader__word,
+.mss-header-small,
+.card__title,
+.mpf-section-title {
+  font-family: "Mirano", Arial, sans-serif;
+}
+
+.nl-navbar .builstry-nav-lockup__word {
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .builstry-preloader__lockup {
+    width: min(88vw, 390px);
+  }
+}
+
+/* High-salience audit controls and policy page headings remain Mirano. */
+.cookies h1,
+.cookies h2,
+.audit-form-title,
+.audit-input,
+.audit-submit-txt>span {
+  font-family: "Mirano", Arial, sans-serif;
+}
+
+/* Whole-viewport particle formation resolves into a real, motionless wordmark. */
+.builstry-preloader {
+  animation: none;
+}
+
+.builstry-preloader__visual {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.builstry-particle-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  opacity: 1;
+  transition: opacity 180ms ease-out;
+  pointer-events: none;
+}
+
+.builstry-preloader__lockup {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.7%;
+  width: min(88vw, 480px);
+  aspect-ratio: 600 / 180;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.builstry-preloader__static-mark {
+  display: block;
+  flex: 0 0 22.83%;
+  width: 22.83%;
+  height: auto;
+  object-fit: contain;
+}
+
+.builstry-preloader__static-word {
+  display: block;
+  flex: 0 0 auto;
+  color: #fff;
+  font-family: "Mirano", Arial, sans-serif;
+  font-size: min(11.15vw, 60.8px);
+  font-weight: 700;
+  letter-spacing: .025em;
+  line-height: .95;
+  white-space: nowrap;
+  text-transform: uppercase;
+  -webkit-text-stroke: .25px currentColor;
+}
+
+.builstry-preloader__visual.is-settled .builstry-particle-canvas {
+  opacity: 0;
+}
+
+.builstry-preloader__visual.is-settled .builstry-preloader__lockup {
+  opacity: 1;
+  clip-path: inset(0);
+  filter: none;
+  animation: none;
+  transition: none;
+}
+
+.builstry-preloader__visual.is-glitch .builstry-preloader__lockup {
+  opacity: 1;
+  clip-path: inset(0 100% 0 0);
+  animation: builstry-glitch-reveal 940ms cubic-bezier(.2, .72, .18, 1) both;
+  will-change: clip-path, filter;
+}
+
+.builstry-preloader__visual.is-glitch .builstry-preloader__lockup::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -8%;
+  bottom: -8%;
+  left: -38%;
+  width: 26%;
+  pointer-events: none;
+  transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(145, 57, 213, .28), rgba(255, 255, 255, .96), rgba(197, 235, 34, .36), transparent);
+  mix-blend-mode: screen;
+  animation: builstry-lockup-sheen 940ms ease-out both;
+}
+
+.builstry-preloader__visual.is-settled .builstry-preloader__lockup::after {
+  content: none;
+}
+
+@keyframes builstry-glitch-reveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    filter: brightness(1.8) contrast(1.25) saturate(1.45);
+  }
+
+  21% {
+    filter: brightness(1.55) contrast(1.2) saturate(1.7);
+  }
+
+  43% {
+    filter: brightness(1.2) contrast(1.12) saturate(1.25);
+  }
+
+  100% {
+    clip-path: inset(0);
+    filter: none;
+  }
+}
+
+@keyframes builstry-lockup-sheen {
+  0% {
+    opacity: 0;
+    transform: translateX(0) skewX(-18deg);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  78% {
+    opacity: .92;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(530%) skewX(-18deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .builstry-preloader__lockup {
+    width: min(88vw, 390px);
+  }
+
+  .builstry-preloader__static-word {
+    font-size: min(11.15vw, 49.5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .builstry-particle-canvas {
+    display: none;
+  }
+
+  .builstry-preloader__lockup {
+    opacity: 1;
+    transition: none;
+  }
+
+  .builstry-preloader__visual.is-glitch .builstry-preloader__lockup,
+  .builstry-preloader__visual.is-glitch .builstry-preloader__lockup::after {
+    animation-duration: 1ms;
+  }
+}
+
+/* Scroll entrances use a restrained stippled reveal instead of squash/bounce springs. */
+@keyframes particle-silhouette-reveal {
+  0% {
+    -webkit-mask-size: 8px 8px;
+    mask-size: 8px 8px;
+    filter: blur(1.5px);
+  }
+
+  42% {
+    -webkit-mask-size: 42px 42px;
+    mask-size: 42px 42px;
+    filter: blur(.6px);
+  }
+
+  100% {
+    -webkit-mask-size: 500vmax 500vmax;
+    mask-size: 500vmax 500vmax;
+    filter: blur(0);
+  }
+}
+
+@keyframes particle-silhouette-fallback {
+  from {
+    opacity: .72;
+    filter: blur(1.5px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.mss-card.come-in,
+.hiw-card.come-in,
+.wif-letter.come-in,
+.wif-ctc.come-in,
+.no-need.come-in,
+.optimize-services.come-in,
+.mss-header.come-in .mss-header-h2-line,
+.lines-container.come-in .line-animation,
+.wa-block h3.come-in .word-content,
+.swiper-wrapper.come-in {
+  animation: particle-silhouette-reveal 850ms cubic-bezier(.22, .72, .24, 1) both !important;
+  -webkit-mask-image: radial-gradient(circle, #000 0 36%, transparent 39%);
+  mask-image: radial-gradient(circle, #000 0 36%, transparent 39%);
+  -webkit-mask-position: 50% 50%;
+  mask-position: 50% 50%;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}
+
+@supports not ((mask-image: radial-gradient(circle, #000, transparent)) or (-webkit-mask-image: radial-gradient(circle, #000, transparent))) {
+
+  .mss-card.come-in,
+  .hiw-card.come-in,
+  .wif-letter.come-in,
+  .wif-ctc.come-in,
+  .no-need.come-in,
+  .optimize-services.come-in,
+  .mss-header.come-in .mss-header-h2-line,
+  .lines-container.come-in .line-animation,
+  .wa-block h3.come-in .word-content,
+  .swiper-wrapper.come-in {
+    animation: particle-silhouette-fallback 650ms ease-out both !important;
+  }
+}
+
+.mss-card.come-in,
+.hiw-card.come-in,
+.wif-letter.come-in {
+  animation-name: particle-silhouette-reveal !important;
+}
+
+/* The old red hero backing was exposed as a spring-like slab behind pinned content. */
+.mainpage-hero {
+  background: var(--pastel);
+}
+
+/* Keep button sizing and motion; give Mirano labels a firmer visual weight. */
+.mp-hero-cta-txt>span,
+.nl-btn,
+.audit-submit-btn,
+.c-b-btn {
+  font-weight: 700;
+  -webkit-text-stroke: .2px currentColor;
+}
+
+/* These are the actual scroll-controlled children of the named card trackers. */
+.wif-cards-track-catcher.come-in .wif-card-wrap {
+  animation: particle-silhouette-reveal 850ms cubic-bezier(.22, .72, .24, 1) both;
+  -webkit-mask-image: radial-gradient(circle, #000 0 36%, transparent 39%);
+  mask-image: radial-gradient(circle, #000 0 36%, transparent 39%);
+  -webkit-mask-position: 50% 50%;
+  mask-position: 50% 50%;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  transition: transform 650ms cubic-bezier(.22, .72, .24, 1), opacity 350ms ease-out;
+}
+
+.wif-card-wrap {
+  transition: transform 650ms cubic-bezier(.22, .72, .24, 1), opacity 350ms ease-out;
+}
+
+.swiper-wrapper .testimonials-card2 {
+  transition: transform 850ms cubic-bezier(.22, .72, .24, 1);
+}
+
+.swiper-wrapper.come-in .testimonials-card2 {
+  animation: particle-silhouette-reveal 850ms cubic-bezier(.22, .72, .24, 1) both;
+  -webkit-mask-image: radial-gradient(circle, #000 0 36%, transparent 39%);
+  mask-image: radial-gradient(circle, #000 0 36%, transparent 39%);
+  -webkit-mask-position: 50% 50%;
+  mask-position: 50% 50%;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}
+
+/* Replace the oversized scroll-painted red SVG band with a restrained particle sweep.
+   The scroll engine feeds --particle-progress; the dots stay translucent so the next
+   section remains visible throughout the transition. */
+.mp-hero-fader {
+  isolation: isolate;
+}
+
+.mp-hero-fader::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--particle-opacity, 0);
+  transform-origin: center;
+  background-image:
+    radial-gradient(circle, rgba(145, 57, 213, .45) 0 1px, transparent 1.55px),
+    radial-gradient(circle, rgba(197, 235, 34, .38) 0 .85px, transparent 1.45px),
+    radial-gradient(circle, rgba(26, 29, 35, .2) 0 .7px, transparent 1.3px);
+  background-size: 31px 31px, 49px 49px, 73px 73px;
+  background-position: 0 0, 9px 6px, 15px 21px;
+}
+
+.mp-hero-fader.come-in::before {
+  animation: hero-particle-drift 1.35s cubic-bezier(.22, .72, .24, 1) both;
+}
+
+.mp-hero-fader>svg {
+  opacity: 0 !important;
+}
+
+@keyframes hero-particle-drift {
+  to {
+    background-position: 19px -14px, -20px 35px, 37px -22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-hero-fader.come-in::before {
+    animation-duration: 1ms;
+  }
+}
+
+/* The hero is a single viewport in normal document flow; later sections no longer
+   share its sticky containing block or slide over the first screen. */
+.mainpage-hero {
+  height: auto;
+  min-height: var(--viewport-height);
+  overflow: visible;
+}
+
+.mainpage-hero .mp-hero-body.builstry-hero-body {
+  position: sticky;
+  top: 0;
+  float: none;
+  height: var(--viewport-height);
+}
+
+@media (max-width: 767px),
+(orientation: portrait) {
+  .mainpage-hero .mp-hero-body.builstry-hero-body {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 100svh;
+  }
+}
+
+/* Responsive bento cards replace the old vertically stacked sticky-card choreography. */
+.sub-section>.sub-section-body.mp-second-section {
+  float: none;
+  width: min(1220px, calc(100% - 2 * var(--content-margins)));
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.sub-section .mss-header {
+  position: relative !important;
+  top: auto !important;
+  padding-top: clamp(56px, 10vh, 128px);
+  margin-bottom: clamp(28px, 4vw, 64px);
+}
+
+.mss-card-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: clamp(320px, 30vw, 430px);
+  gap: clamp(14px, 2vw, 28px);
+  width: 100%;
+  margin: 0 auto clamp(64px, 10vw, 150px);
+}
+
+.mss-card-grid>.mss-card {
+  position: relative !important;
+  inset: auto !important;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0 !important;
+}
+
+.mss-card-grid>.mss-card:nth-child(1) {
+  grid-column: span 4;
+  grid-row: span 2;
+}
+
+.mss-card-grid>.mss-card:nth-child(2),
+.mss-card-grid>.mss-card:nth-child(3) {
+  grid-column: span 2;
+}
+
+.mss-card-grid>.mss-card:nth-child(4),
+.mss-card-grid>.mss-card:nth-child(5) {
+  grid-column: span 3;
+}
+
+.mss-card-grid>.mss-card:nth-child(1) {
+  --bento-delay: 0ms;
+}
+
+.mss-card-grid>.mss-card:nth-child(2) {
+  --bento-delay: 90ms;
+}
+
+.mss-card-grid>.mss-card:nth-child(3) {
+  --bento-delay: 160ms;
+}
+
+.mss-card-grid>.mss-card:nth-child(4) {
+  --bento-delay: 230ms;
+}
+
+.mss-card-grid>.mss-card:nth-child(5) {
+  --bento-delay: 300ms;
+}
+
+.mss-card-grid>.mss-card.come-in {
+  animation-delay: var(--bento-delay, 0ms) !important;
+}
+
+.mss-card-grid .mss-card-wrap {
+  width: 100%;
+  height: 100%;
+  transform: none !important;
+  border-radius: clamp(18px, 2vw, 30px);
+  background: var(--ivory);
+  box-shadow: 0 16px 48px rgba(26, 29, 35, .08);
+}
+
+.mss-card-grid .card__media {
+  flex: 0 0 54%;
+  min-height: 0;
+  aspect-ratio: auto;
+  padding: clamp(10px, 1.1vw, 16px) clamp(10px, 1.1vw, 16px) 0;
+}
+
+.mss-card-grid .card__title {
+  font-size: clamp(1.65rem, 3.1vw, 3.2rem);
+  line-height: .93;
+  padding-top: .2em;
+}
+
+.mss-card-grid .card__descriptor {
+  padding: .65em clamp(14px, 2vw, 30px) 1em;
+  font-size: clamp(.86rem, 1.08vw, 1.05rem);
+  line-height: 1.15;
+}
+
+@media (max-width: 700px) {
+  .sub-section>.sub-section-body.mp-second-section {
+    width: calc(100% - 2 * var(--content-margins));
+  }
+
+  .mss-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: clamp(390px, 118vw, 510px);
+    gap: 18px;
+  }
+
+  .mss-card-grid>.mss-card:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .mss-card-grid .card__media {
+    flex-basis: 55%;
+  }
+
+  .mss-card-grid .card__title {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .mss-card-grid .card__descriptor {
+    font-size: clamp(.95rem, 3.5vw, 1.1rem);
+  }
+}
+
+/* ============================================================================
+   Complete Fluid Typography, Alignment & Layout System Refinement
+   ============================================================================ */
+:root {
+  --type-hero: clamp(36px, 4.8vw, 76px);
+  --type-h1: clamp(32px, 4.2vw, 68px);
+  --type-h2: clamp(28px, 3.5vw, 54px);
+  --type-h3: clamp(22px, 2.3vw, 36px);
+  --type-h4: clamp(18px, 1.5vw, 24px);
+  --type-body-lg: clamp(17px, 1.3vw, 20px);
+  --type-body: clamp(15px, 1.05vw, 17px);
+  --type-body-sm: 14px;
+  --type-nav: clamp(12px, 0.85vw, 15px);
+  --type-eyebrow: clamp(11px, 0.78vw, 13px);
+  --container-max: 1360px;
+  --gutter-desktop: clamp(48px, 5vw, 80px);
+  --gutter-tablet: clamp(28px, 4vw, 40px);
+  --gutter-mobile: clamp(18px, 5vw, 24px);
+}
+
+/* Prevent crushed -0.06em tracking on body copy, descriptions, and labels */
+.hiw-desc,
+.hiw-card-desc,
+.wif-text-desc,
+.wif-card-desc,
+.card__descriptor,
+.wa-text,
+.wndii-summery,
+.mpf-link,
+.mpf-company-name,
+.mpf-company-table,
+.mpf-bottom,
+.contacts-intro-text,
+.cookies .wysiwyg-editor p,
+.cookies .wysiwyg-editor li {
+  letter-spacing: 0.005em;
+  text-transform: none;
+}
+
+/* Standardize section container centering and breathing room */
+.section-with-standard-margins {
+  width: min(var(--container-max), calc(100% - 2 * var(--gutter-desktop)));
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1023px) {
+  .section-with-standard-margins {
+    width: calc(100% - 2 * var(--gutter-tablet));
+  }
+}
+
+@media (max-width: 767px) {
+  .section-with-standard-margins {
+    width: calc(100% - 2 * var(--gutter-mobile));
+  }
+}
+
+/* 1. Navigation & Buttons: readable fixed-floor sizing across all viewports */
+.nl-navbar {
+  --btns-font-size: clamp(11.5px, 0.82vw, 14px);
+  --btns-paddings-v: 0.68em;
+  --btns-paddings-h: 1.05em;
+}
+
+.nl-nav-list li a {
+  font-size: clamp(15px, 1.35vw, 20px);
+  letter-spacing: 0.01em;
+}
+
+.mp-hero-cta,
+.audit-submit-btn,
+.c-b-btn {
+  --cta-btn-font-size: clamp(12px, 0.85vw, 14px);
+  font-size: var(--cta-btn-font-size);
+  letter-spacing: 0.06em;
+}
+
+.builstry-secondary-cta {
+  font-size: clamp(12px, 0.85vw, 14px);
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 374px) {
+  .nl-navbar {
+    --btns-font-size: 10px;
+    --btns-paddings-v: 0.55em;
+    --btns-paddings-h: 0.72em;
+  }
+
+  .nl-bar {
+    padding: 6px 8px;
+    gap: 4px;
+  }
+
+  .builstry-nav-lockup {
+    font-size: 0.82em;
+  }
+}
+
+/* 2. Hero Section: unified left alignment, balanced columns & fluid hierarchy */
+.builstry-hero-grid {
+  width: min(var(--container-max), calc(100% - 2 * var(--gutter-desktop)));
+  margin: 0 auto;
+  padding: 4.5em 0 2.5em;
+  gap: clamp(24px, 3vw, 56px);
+}
+
+.builstry-hero-left {
+  padding-left: 0;
+  padding-top: 0;
+  max-width: 44%;
+}
+
+.builstry-pillar-pill {
+  font-size: var(--type-eyebrow);
+  letter-spacing: 0.04em;
+}
+
+.mp-hero-heading {
+  font-size: var(--type-hero);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.28em;
+}
+
+.mp-hero-sub {
+  font-size: var(--type-h3);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  max-width: 22ch;
+  margin: 0 0 1em;
+}
+
+.builstry-hero-ctas {
+  margin-left: 0;
+  gap: 12px;
+}
+
+.builstry-hero-visual {
+  flex: 1 1 54%;
+  max-width: 56%;
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .builstry-hero-grid {
+    width: calc(100% - 2 * var(--gutter-tablet));
+    padding: 5em 0 2em;
+  }
+
+  .builstry-hero-left {
+    padding-left: 0;
+    max-width: 46%;
+  }
+}
+
+@media (max-width: 767px),
+(orientation: portrait) {
+  .builstry-hero-grid {
+    width: calc(100% - 2 * var(--gutter-mobile));
+    padding: 5.5em 0 3em;
+  }
+
+  .builstry-hero-left {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .builstry-hero-left .mp-hero-heading {
+    font-size: clamp(32px, 8.8vw, 48px);
+  }
+
+  .builstry-hero-left .mp-hero-sub {
+    font-size: clamp(19px, 4.8vw, 26px);
+    max-width: 30ch;
+  }
+}
+
+/* 3. Challenges Section */
+.sub-section>.sub-section-body.mp-second-section {
+  width: min(var(--container-max), calc(100% - 2 * var(--gutter-desktop)));
+  padding-left: 0;
+}
+
+.mss-header h2 {
+  font-size: var(--type-h2);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+}
+
+.mss-header-small {
+  font-size: clamp(1rem, 1.6vw, 1.5rem);
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.mss-summary {
+  float: none;
+  width: min(26ch, 100%);
+  margin: clamp(48px, 8vh, 96px) auto;
+  height: auto;
+  font-size: clamp(1.6rem, 3vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.mss-summary-elem {
+  position: relative;
+  top: auto;
+  height: auto;
+}
+
+.mss-summary-elem-wrap {
+  position: relative;
+}
+
+/* 4. We Optimize What Already Works */
+.we-optimize-wrap {
+  width: min(var(--container-max), calc(100% - 2 * var(--gutter-desktop)));
+  margin: clamp(48px, 6vw, 88px) auto;
+  float: none;
+}
+
+.we-optimize-h3 {
+  margin-left: 0;
+  width: 100%;
+  font-size: clamp(2.1rem, 4.6vw, 4.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+}
+
+.optimize-detailes {
+  margin-left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.no-need {
+  width: min(24ch, 46%);
+  font-size: clamp(1.25rem, 1.8vw, 1.85rem);
+  line-height: 1.25;
+}
+
+.optimize-services {
+  width: min(32ch, 46%);
+  font-size: var(--type-body);
+  line-height: 1.45;
+}
+
+@media (max-width: 767px),
+(orientation: portrait) {
+  .we-optimize-wrap {
+    width: calc(100% - 2 * var(--gutter-mobile));
+  }
+
+  .optimize-detailes {
+    flex-direction: column;
+    gap: 1.75em;
+  }
+
+  .no-need,
+  .optimize-services {
+    width: 100%;
+    text-align: left;
+  }
+}
+
+/* 5. How It Works: preserve Ordix 2-column side-by-side float layout + crisp card typography */
+.how-it-works-wrap {
+  float: left;
+  width: auto;
+  margin: 0 var(--content-margins);
+}
+
+.hiw-common {
+  margin-left: var(--lft-x2);
+  width: var(--w-x3);
+}
+
+.hiw-h3 {
+  font-size: var(--type-h2);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.hiw-desc {
+  width: 100%;
+  max-width: 38ch;
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+
+.hiw-card-content {
+  padding: clamp(20px, 2.4vw, 34px);
+  row-gap: 0.75em;
+}
+
+.hiw-head {
+  font-size: clamp(1.5rem, 2.3vw, 2.35rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+}
+
+.hiw-card-desc {
+  width: 92%;
+  max-width: 34ch;
+  font-size: clamp(0.875rem, 1vw, 1rem);
+  line-height: 1.42;
+}
+
+@media (max-width: 767px),
+(orientation: portrait) {
+  .how-it-works-wrap {
+    width: calc(100% - 2 * var(--gutter-mobile));
+  }
+
+  .hiw-common {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .hiw-h3 {
+    font-size: clamp(1.85rem, 7.5vw, 2.6rem);
+  }
+
+  .hiw-desc {
+    max-width: none;
+    font-size: 0.95rem;
+  }
+}
+
+/* 6. Who It's For */
+.who-its-for-h3 {
+  --h3-size: clamp(2.1rem, 4.8vw, 4.5rem);
+  letter-spacing: -0.02em;
+}
+
+.wif-text-desc {
+  width: min(56ch, 100%);
+  font-size: var(--type-body-lg);
+  line-height: 1.5;
+}
+
+.wif-head {
+  font-size: clamp(1.25rem, 1.5vw, 1.65rem);
+  line-height: 1.08;
+}
+
+.wif-card-desc {
+  font-size: clamp(0.8125rem, 0.85vw, 0.92rem);
+  line-height: 1.4;
+}
+
+/* 7. Why Not Internally */
+.wndii-block {
+  width: min(920px, 100%);
+  margin-left: auto;
+  margin-right: auto;
+  float: none;
+}
+
+.wndii-block h3 {
+  font-size: var(--type-h3);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.wndii-text {
+  width: 100%;
+  left: 0;
+  float: none;
+}
+
+.wndii-item {
+  font-size: clamp(1.75rem, 3.6vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.wndii-summery {
+  width: min(38ch, 100%);
+  left: 0;
+  margin-left: auto;
+  margin-right: auto;
+  float: none;
+  font-size: clamp(1.25rem, 1.9vw, 1.85rem);
+  line-height: 1.3;
+}
+
+/* 8. Who We Are */
+.wa-block {
+  width: min(var(--container-max), 100%);
+  left: 0;
+  float: none;
+  margin: 0 auto;
+}
+
+.wa-block h3 {
+  font-size: clamp(2.25rem, 5vw, 4.75rem);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  width: min(55%, 560px);
+}
+
+.wa-text {
+  font-size: var(--type-body-lg);
+  line-height: 1.5;
+  max-width: 42ch;
+}
+
+@media (max-width: 767px),
+(orientation: portrait) {
+  .wa-block h3 {
+    width: 100%;
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+}
+
+/* 9. Testimonials */
+.testimonials-h3 {
+  width: var(--w-x6);
+  margin-left: var(--lft-x2);
+  float: left;
+  font-size: var(--type-h2);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.testimonials-card__name {
+  font-size: clamp(1.5rem, 2.1vw, 2.25rem);
+  line-height: 1.08;
+}
+
+.testimonials-card__role {
+  font-size: var(--type-body);
+  line-height: 1.35;
+}
+
+.testimonials-card__indicator {
+  font-size: clamp(0.85rem, 0.95vw, 0.95rem);
+  line-height: 1.4;
+}
+
+/* 10. Footer: balanced typographic hierarchy & readable metadata */
+.mp-footer-grid {
+  width: min(var(--container-max), calc(100% - 2 * var(--gutter-desktop)));
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: clamp(36px, 4vw, 64px);
+  padding-bottom: clamp(28px, 3vw, 48px);
+}
+
+.mpf-section-title {
+  font-size: var(--type-h4);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.45em;
+}
+
+.mpf-link,
+.mpf-company-name,
+.mpf-company-table,
+.mpf-bottom {
+  font-size: var(--type-body-sm);
+  line-height: 1.55;
+}
+
+@media (max-width: 767px),
+(orientation: portrait) {
+  .mp-footer-grid {
+    width: calc(100% - 2 * var(--gutter-mobile));
+  }
+}
+
+/* 11. Subpages: Contacts, Request Audit, Cookies */
+.contacts-intro-block,
+.audit-form-block,
+.cookies {
+  width: min(760px, 100%);
+  margin-left: auto;
+  margin-right: auto;
+  left: 0;
+  float: none;
+}
+
+.contacts-intro-block h1,
+.audit-form-title,
+.cookies h1 {
+  font-size: var(--type-h1);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  width: 100%;
+  left: 0;
+}
+
+.contacts-intro-text {
+  width: min(46ch, 100%);
+  left: 0;
+  float: none;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: var(--type-body-lg);
+  line-height: 1.5;
+}
+
+.audit-input {
+  font-size: var(--type-body);
+  letter-spacing: 0.01em;
+}
+
+.cookies h2 {
+  font-size: var(--type-h3);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.cookies .wysiwyg-editor p,
+.cookies .wysiwyg-editor li {
+  font-size: var(--type-body);
+  line-height: 1.6;
+}
+
+
+/* React Three Fiber 3D Hero Stage sizing across desktop, tablet, and mobile */
+.builstry-r3f-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(360px, 62vh, 640px);
+  pointer-events: auto;
+}
+
+.builstry-r3f-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.builstry-r3f-fallback {
+  width: 100%;
+  height: clamp(320px, 50vh, 520px);
+  display: grid;
+  place-items: center;
+  border-radius: 24px;
+  border: 1px solid rgba(56, 39, 31, 0.16);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .builstry-r3f-stage {
+    height: clamp(320px, 46vh, 480px);
+  }
+}
+
+@media (max-width: 767px),
+(orientation: portrait) {
+  .builstry-hero-visual {
+    width: 100%;
+    max-width: 100%;
+    align-self: stretch;
+    flex: 0 0 auto;
+  }
+
+  .builstry-r3f-stage {
+    width: 100%;
+    height: clamp(280px, 40vh, 380px);
+  }
+}
+
+
+/* Hero Stage 01 Layout Refinement: clean scroll indicator gutter + stronger 3D presence */
+.builstry-hero-body .mp-hero-scroll {
+  left: clamp(14px, 1.4vw, 24px);
+  bottom: clamp(16px, 2.2vh, 28px);
+  height: clamp(64px, 9vh, 96px);
+  opacity: 0.72;
+  z-index: 1;
+}
+
+.builstry-hero-grid {
+  width: min(var(--container-max), calc(100% - 2 * clamp(56px, 5.5vw, 92px)));
+}
+
+.builstry-hero-left .builstry-pillar-pills {
+  margin-bottom: clamp(16px, 2vh, 24px);
+}
+
+.builstry-hero-left .mp-hero-heading {
+  font-size: clamp(40px, 5vw, 78px);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  margin-bottom: clamp(18px, 2.2vh, 28px);
+}
+
+.builstry-hero-left .mp-hero-sub {
+  margin-bottom: clamp(22px, 2.8vh, 36px);
+}
+
+.builstry-hero-visual {
+  flex: 1 1 56%;
+  max-width: 58%;
+}
+
+.builstry-r3f-stage {
+  height: clamp(440px, 70vh, 700px);
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .builstry-hero-grid {
+    width: calc(100% - 2 * var(--gutter-tablet));
+  }
+
+  .builstry-hero-visual {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .builstry-r3f-stage {
+    height: clamp(320px, 44vh, 450px);
+  }
+}
+
+@media (max-width: 767px),
+(orientation: portrait) {
+  .builstry-hero-grid {
+    width: calc(100% - 2 * var(--gutter-mobile));
+  }
+
+  .builstry-hero-body .mp-hero-scroll {
+    display: none;
+  }
+
+  .builstry-hero-visual {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    align-self: stretch;
+  }
+
+  .builstry-r3f-stage {
+    width: 100%;
+    height: clamp(280px, 40vh, 380px);
+  }
+}
+
+/* ============================================================================
+   Hero Three Pillars Cinematic Visual Stage
+   ============================================================================ */
+.builstry-hero-pillars-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(6px, 1vw, 16px);
+  box-sizing: border-box;
+}
+
+.builstry-hero-pillars-ambient {
+  position: absolute;
+  inset: 4% 2%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.builstry-pillar-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(42px);
+  opacity: 0.65;
+  will-change: transform, opacity;
+}
+
+.builstry-pillar-glow.is-tech {
+  left: 6%;
+  bottom: 12%;
+  width: 34%;
+  height: 52%;
+  background: radial-gradient(circle, rgba(255, 0, 0, 0.24) 0%, rgba(255, 0, 0, 0) 72%);
+}
+
+.builstry-pillar-glow.is-growth {
+  left: 34%;
+  top: 10%;
+  width: 36%;
+  height: 62%;
+  background: radial-gradient(circle, rgba(194, 223, 10, 0.22) 0%, rgba(194, 223, 10, 0) 72%);
+}
+
+.builstry-pillar-glow.is-edtech {
+  right: 6%;
+  bottom: 14%;
+  width: 34%;
+  height: 52%;
+  background: radial-gradient(circle, rgba(139, 53, 206, 0.24) 0%, rgba(139, 53, 206, 0) 72%);
+}
+
+.builstry-hero-pillars-tilt,
+.builstry-hero-pillars-float,
+.builstry-hero-pillars-mask {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.builstry-hero-pillars-tilt,
+.builstry-hero-pillars-float {
+  will-change: transform;
+}
+
+.builstry-hero-pillars-mask {
+  overflow: hidden;
+  will-change: clip-path, opacity;
+}
+
+.builstry-hero-pillars-img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: min(72vh, 660px);
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 24px 36px rgba(56, 39, 31, 0.14));
+  will-change: transform;
+}
+
+.builstry-hero-ctas .mp-hero-cta,
+.builstry-hero-ctas .builstry-secondary-cta {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.25s ease,
+              border-color 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .builstry-hero-ctas .builstry-secondary-cta:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .builstry-hero-pillars-img {
+    max-height: clamp(300px, 44vh, 440px);
+  }
+}
+
+@media (max-width: 767px), (orientation: portrait) {
+  .builstry-hero-pillars-stage {
+    padding: 4px 0 0;
+  }
+
+  .builstry-hero-pillars-img {
+    max-height: clamp(230px, 38vh, 350px);
+  }
+
+  .builstry-pillar-glow {
+    filter: blur(28px);
+    opacity: 0.45;
+  }
+}
+
+
+/* ============================================================================
+   Challenges ("Logistics Costs Are Rising") – Ordix-Inspired Cards & Stagger Reveal
+   ============================================================================ */
+.builstry-challenges-section {
+  position: relative;
+  width: 100%;
+  padding-bottom: clamp(24px, 4vw, 48px);
+}
+
+.builstry-challenges-section .mss-header {
+  position: relative !important;
+  top: auto !important;
+  padding-top: clamp(64px, 10vh, 120px);
+  margin-bottom: clamp(32px, 4.5vw, 60px);
+}
+
+.builstry-challenges-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(18px, 2vw, 28px);
+  width: 100%;
+  overflow: hidden;
+  padding: 12px 4px 28px;
+  box-sizing: border-box;
+}
+
+.builstry-challenge-slot {
+  flex: 0 1 calc((100% - 2 * clamp(18px, 2vw, 28px)) / 3);
+  min-width: 280px;
+  display: flex;
+}
+
+.builstry-challenge-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: clamp(390px, 34vw, 470px);
+  background-color: var(--ivory);
+  color: var(--ink);
+  border: 1px solid rgba(56, 39, 31, 0.12);
+  border-radius: 1.5rem;
+  padding: clamp(16px, 1.8vw, 24px);
+  box-sizing: border-box;
+  box-shadow: 0 12px 32px rgba(56, 39, 31, 0.06);
+  will-change: transform, opacity;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+@media (pointer: fine) {
+  .builstry-challenge-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 48px rgba(56, 39, 31, 0.13);
+    border-color: var(--card-accent, var(--ink));
+  }
+}
+
+.builstry-challenge-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.builstry-challenge-num {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: rgba(56, 39, 31, 0.58);
+}
+
+.builstry-challenge-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.builstry-challenge-media {
+  width: 100%;
+  aspect-ratio: 1.35 / 1;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: rgba(56, 39, 31, 0.04);
+  margin-bottom: clamp(16px, 1.8vw, 22px);
+}
+
+.builstry-challenge-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (pointer: fine) {
+  .builstry-challenge-card:hover .builstry-challenge-media img {
+    transform: scale(1.03);
+  }
+}
+
+.builstry-challenge-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  justify-content: space-between;
+  text-align: center;
+  gap: 10px;
+  padding: 0 6px 4px;
+}
+
+.builstry-challenge-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.15vw, 2.1rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.builstry-challenge-desc {
+  margin: 0;
+  font-size: clamp(14px, 0.95vw, 15.5px);
+  line-height: 1.45;
+  letter-spacing: 0.005em;
+  text-transform: none;
+  color: rgba(56, 39, 31, 0.84);
+}
+
+/* Tablet: balanced 2-column grid */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .builstry-challenge-slot {
+    flex: 0 1 calc((100% - clamp(18px, 2vw, 28px)) / 2);
+  }
+
+  .builstry-challenge-card {
+    min-height: 400px;
+  }
+}
+
+/* Mobile: clean vertical stack */
+@media (max-width: 767px) {
+  .builstry-challenges-grid {
+    flex-direction: column;
+    padding: 8px 0 20px;
+    gap: 18px;
+  }
+
+  .builstry-challenge-slot {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .builstry-challenge-card {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .builstry-challenge-title {
+    font-size: clamp(1.55rem, 6.2vw, 2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .builstry-challenge-card,
+  .builstry-challenge-media img {
+    transition: none !important;
+  }
+}
+
+
+/* Challenges Premium Experience: Heading Reveal + Sticky Storytelling + Hover Polish */
+.builstry-challenges-runway {
+  position: relative;
+  min-height: 155vh;
+}
+
+.builstry-challenges-stage {
+  position: sticky;
+  top: clamp(56px, 6.5vh, 84px);
+}
+
+.builstry-challenges-header {
+  padding-top: clamp(48px, 7vh, 88px);
+  margin-bottom: clamp(24px, 3.2vw, 44px);
+}
+
+.builstry-challenges-header h2 {
+  font-size: var(--type-h2);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.builstry-ch-line-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  font-size: inherit;
+  line-height: inherit;
+  font-family: inherit;
+  font-weight: inherit;
+}
+
+.builstry-ch-h2-line,
+.builstry-ch-sub-line {
+  display: inline-block;
+  font-size: inherit;
+  line-height: inherit;
+  font-family: inherit;
+  font-weight: inherit;
+  will-change: transform, opacity;
+}
+
+.builstry-ch-sub-wrap {
+  display: inline-block;
+  vertical-align: top;
+  padding-left: 0.35em;
+  font-size: clamp(1rem, 1.55vw, 1.45rem);
+  line-height: 1.15;
+  letter-spacing: 0;
+  max-width: 18ch;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .builstry-challenge-card:hover {
+    transform: translateY(-7px) scale(1.015);
+    box-shadow: 0 22px 44px rgba(56, 39, 31, 0.13);
+    border-color: var(--card-accent, var(--ink));
+  }
+  .builstry-challenge-card:hover .builstry-challenge-num {
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .builstry-challenges-runway {
+    min-height: 135vh;
+  }
+}
+
+@media (max-width: 767px) {
+  .builstry-challenges-runway {
+    min-height: 0;
+  }
+  .builstry-challenges-stage {
+    position: relative;
+    top: auto;
+  }
+  .builstry-ch-sub-wrap {
+    display: block;
+    padding-left: 0;
+    padding-top: 0.45em;
+    max-width: none;
+  }
+}
+
+
+/* Cinematic 6-Animation Challenges Support: Spotlight Wrapper & 3D Tilt */
+.builstry-challenge-spotlight {
+  width: 100%;
+  display: flex;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+.builstry-challenge-spotlight.is-spotlight .builstry-challenge-card {
+  border-color: var(--card-accent, var(--ink));
+  box-shadow: 0 22px 48px rgba(56, 39, 31, 0.14);
+}
+
+.builstry-challenge-spotlight.is-spotlight .builstry-challenge-num {
+  color: var(--ink);
+}
+
+.builstry-challenge-card {
+  transform-style: preserve-3d;
+}
+
+.builstry-challenge-media img {
+  will-change: clip-path, transform;
+}
+
+/* Let GSAP own 3D tilt transform without CSS transition or :hover transform conflicts */
+.builstry-challenge-card {
+  transition: box-shadow 0.32s ease, border-color 0.28s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .builstry-challenge-card:hover {
+    transform: none;
+  }
+}
+
+
+/* ============================================================================
+   1. "We Optimize What Already Works" – Electric Lime Heading + Crisp White Lists
+   ============================================================================ */
+.we-optimize-wrap,
+.we-optimize-h3,
+.we-optimize-h3 span {
+  color: var(--lime);
+}
+
+.no-need,
+.no-need li {
+  color: #ffffff;
+  font-size: clamp(20px, 1.85vw, 30px);
+  line-height: 1.38;
+  letter-spacing: 0.005em;
+  font-weight: 500;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.no-need {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+}
+
+.optimize-services,
+.optimize-services li {
+  color: #ffffff;
+  font-size: clamp(15px, 1.15vw, 18.5px);
+  line-height: 1.48;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  -webkit-font-smoothing: antialiased;
+}
+
+.optimize-services {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65em;
+}
+
+/* Footer BUILSTRY brand wordmark in pure white (#FFFFFF) */
+.mpf-logo,
+.mpf-logo .builstry-nav-lockup,
+.mpf-logo .builstry-nav-lockup__word {
+  color: #ffffff;
+}
+
+/* ============================================================================
+   2. "Who It's For" – Sticky Top-Left Heading Choreography
+   ============================================================================ */
+.builstry-wif-section {
+  position: relative;
+  display: flow-root;
+}
+
+.builstry-wif-sticky-bar {
+  position: sticky;
+  top: clamp(72px, 8.5vh, 96px);
+  z-index: 6;
+  width: 100%;
+  pointer-events: none;
+  padding-top: clamp(24px, 4vh, 48px);
+}
+
+.builstry-wif-h3 {
+  height: auto !important;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  will-change: transform;
+}
+
+.builstry-wif-h3 .wif-letter-wrap {
+  --top: 0 !important;
+  top: 0 !important;
+  height: auto !important;
+}
+
+.builstry-wif-h3 .wif-letter {
+  position: relative !important;
+  top: auto !important;
+}
+
+.builstry-wif-section .wif-under-header {
+  padding-top: clamp(48px, 7vh, 88px);
+}
+
+@media (max-width: 767px) {
+  .builstry-wif-sticky-bar {
+    top: 56px;
+    padding-top: 12px;
+    padding-bottom: 14px;
+    z-index: 10;
+    background: linear-gradient(180deg, var(--paper) 78%, rgba(241, 232, 217, 0));
+  }
+  .builstry-wif-section .wif-under-header {
+    padding-top: 56px;
+  }
+}
+
+
+/* Fix dotted mask & opacity hiding .no-need / .optimize-services in We Optimize */
+.we-optimize-wrap {
+  padding-top: clamp(28px, 4vh, 48px);
+}
+
+.we-optimize .no-need.come-in,
+.we-optimize .optimize-services.come-in,
+.we-optimize .lines-container.come-in .line-animation {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  animation: none !important;
+  filter: none !important;
+}
+
+.we-optimize .lines-container .line-animation {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease-out;
+  transition-delay: var(--start-delay, 0s);
+}
+
+.we-optimize .lines-container.come-in .line-animation {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) !important;
+}
+
+
+/* Ensure We Optimize heading clears navbar & right-side service labels are bright, crisp white */
+.we-optimize-wrap {
+  margin: clamp(44px, 4.5vw, 64px) auto clamp(36px, 4vw, 56px);
+  padding-top: clamp(28px, 4vh, 44px);
+}
+
+.we-optimize .optimize-detailes {
+  margin-top: clamp(115px, 13vw, 185px);
+}
+
+.we-optimize .optimize-services {
+  width: min(44ch, 48%);
+}
+
+.we-optimize .optimize-services,
+.we-optimize .optimize-services li {
+  font-family: "Poppins", Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(14px, 1.02vw, 16.5px);
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  color: #ffffff !important;
+  -webkit-text-stroke: 0;
+}
+
+@media (max-width: 767px), (orientation: portrait) {
+  .we-optimize .optimize-services {
+    width: 100%;
+  }
+}
+
+
+/* ============================================================================
+   1. Full-Screen "We Optimize What Already Works" (100svh) & Crisp 6 Labels
+   ============================================================================ */
+.we-optimize {
+  min-height: 100svh;
+  display: flex !important;
+  align-items: center;
+}
+
+.we-optimize-2 {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+}
+
+.we-optimize-wrap {
+  width: min(var(--container-max), calc(100% - 2 * var(--gutter-desktop)));
+  margin: clamp(32px, 4vh, 56px) auto;
+  padding-top: clamp(32px, 4.5vh, 52px);
+}
+
+.we-optimize .optimize-services {
+  width: min(46ch, 48%);
+  gap: 0.72em;
+}
+
+.we-optimize .optimize-services,
+.we-optimize .optimize-services li {
+  font-family: "Poppins", Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.45;
+  letter-spacing: 0.025em;
+  color: #ffffff !important;
+}
+
+@media (max-width: 767px), (orientation: portrait) {
+  .we-optimize-wrap {
+    width: calc(100% - 2 * var(--gutter-mobile));
+  }
+  .we-optimize .optimize-services {
+    width: 100%;
+  }
+}
+
+/* ============================================================================
+   2. Footer Split-Screen Logo Reveal & Glass-Blurred Top Half
+   ============================================================================ */
+.builstry-footer {
+  position: relative;
+}
+
+.builstry-footer .mp-footer-grid {
+  will-change: filter, opacity;
+}
+
+.builstry-footer-end-zone {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 48svh, 480px);
+  pointer-events: none;
+}
+
+.builstry-footer-split-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100svh;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.builstry-footer-split-top {
+  flex: 0 0 50%;
+  height: 50svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(72px, 10vh, 104px) clamp(24px, 5vw, 80px) clamp(20px, 3vh, 32px);
+  background: rgba(25, 25, 29, 0.58);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.07);
+  box-sizing: border-box;
+  will-change: transform, opacity;
+}
+
+.builstry-footer-split-top-inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 64px);
+  width: 100%;
+  max-width: 1200px;
+}
+
+.builstry-footer-split-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.builstry-footer-split-label {
+  margin: 0 0 4px;
+  font-size: clamp(14px, 1.15vw, 17px);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.58);
+  letter-spacing: 0.02em;
+}
+
+.builstry-footer-split-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.builstry-footer-split-link {
+  font-family: "Poppins", Arial, sans-serif;
+  font-weight: 600;
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  width: fit-content;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.builstry-footer-split-link:hover {
+  color: #c2df0a;
+}
+
+.builstry-footer-split-bottom {
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 50%;
+  height: 50svh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-inline: clamp(24px, 5vw, 80px);
+  background: linear-gradient(
+    135deg,
+    rgba(32, 32, 38, 0.72) 0%,
+    rgba(22, 22, 26, 0.82) 55%,
+    rgba(28, 28, 34, 0.74) 100%
+  );
+  backdrop-filter: blur(22px) saturate(1.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  box-sizing: border-box;
+}
+
+.builstry-footer-split-bottom::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 42% 85% at 14% 55%, rgba(229, 57, 53, 0.14), transparent 70%),
+    radial-gradient(ellipse 44% 80% at 38% 45%, rgba(194, 223, 10, 0.1), transparent 72%),
+    radial-gradient(ellipse 46% 85% at 62% 55%, rgba(145, 57, 213, 0.14), transparent 72%);
+  filter: blur(36px);
+  z-index: 0;
+}
+
+.builstry-footer-split-bottom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.02) 34%,
+    transparent 60%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  z-index: 0;
+}
+
+.builstry-footer-brand-lockup {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(6px, 0.85vw, 14px);
+  will-change: transform, opacity;
+}
+
+.builstry-footer-brand-mark {
+  display: block;
+  height: clamp(54px, 8.8vw, 132px);
+  width: auto;
+  object-fit: contain;
+}
+
+.builstry-footer-brand-word {
+  font-family: "Mirano", Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(44px, 7.8vw, 120px);
+  line-height: 0.92;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .builstry-footer-end-zone {
+    height: 220px;
+  }
+
+  .builstry-footer-split-top {
+    padding: 74px 20px 14px;
+  }
+
+  .builstry-footer-split-top-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+  }
+
+  .builstry-footer-split-col:last-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .builstry-footer-split-col:last-child .builstry-footer-split-links {
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  .builstry-footer-split-col:last-child .builstry-footer-split-label {
+    margin: 0;
+  }
+
+  .builstry-footer-split-bottom {
+    padding-inline: 20px;
+  }
+
+  .builstry-footer-brand-mark {
+    height: clamp(42px, 11vw, 58px);
+  }
+
+  .builstry-footer-brand-word {
+    font-size: clamp(36px, 9.8vw, 52px);
+  }
+}
+
+/* ============================================================================
+   3. Scroll Performance: Replace heavy mask-size + blur keyframes with GPU opacity/transform
+   ============================================================================ */
+.mss-card.come-in,
+.hiw-card.come-in,
+.wif-letter.come-in,
+.wif-ctc.come-in,
+.no-need.come-in,
+.optimize-services.come-in,
+.mss-header.come-in .mss-header-h2-line,
+.lines-container.come-in .line-animation,
+.wa-block h3.come-in .word-content,
+.swiper-wrapper.come-in,
+.wif-cards-track-catcher.come-in .wif-card-wrap,
+.swiper-wrapper.come-in .testimonials-card2 {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  animation: none !important;
+  filter: none !important;
+}

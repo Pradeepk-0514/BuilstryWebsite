@@ -1,48 +1,39 @@
 # Dependencies
 node_modules/
 
-# Production build
+# Build output
 dist/
-build/
-.next/
-
-# Vite
-.vite/
-vite.config.js.timestamp-*
-vite.config.mjs.timestamp-*
-
-# Environment variables
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+dist-ssr/
+*.tsbuildinfo
 
 # Logs
+*.log
+debug.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+lerna-debug.log*
 
-# Coverage
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Testing / coverage
 coverage/
-.nyc_output/
 
-# IDE / Editor
+# Editor & IDE
 .vscode/*
 !.vscode/extensions.json
-!.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 
 # OS generated files
 .DS_Store
 Thumbs.db
-
-# Temporary files
-*.tmp
-*.temp
-
-# Debug files
-*.log
-
-# Optional local cache
-.cache/
+Desktop.ini
