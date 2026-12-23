@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, type PointerEvent } from "react";
+import { useCallback, useLayoutEffect, useRef, type CSSProperties, type PointerEvent } from "react";
 import type { SiteCopy } from "../../data/translations";
 import { gsap, ScrollTrigger } from "../../lib/gsap";
 
@@ -14,29 +14,33 @@ const PILLAR_ACCENTS = [
   "#8b35ce",
 ] as const;
 
+const REST_ROTATIONS = [-0.85, 0.65, -0.5, 0.38, 0] as const;
+const AIR_TILTS = [-3.4, 3.2, -3.0, 2.8, -2.4] as const;
+
 export function ChallengesSection({ copy }: ChallengesSectionProps) {
   const sectionRef = useRef<HTMLDivElement | null>(null);
   const runwayRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const headerRef = useRef<HTMLDivElement | null>(null);
-  const gridRef = useRef<HTMLDivElement | null>(null);
+  const arenaRef = useRef<HTMLDivElement | null>(null);
   const canTiltRef = useRef(false);
 
-  // Animation Five: Pointer-based 3D Tilt (disabled on touch devices & reduced motion)
+  // Subtle pointer-based 3D tilt on landed desktop cards (disabled on touch & reduced motion)
   const handleCardPointerMove = useCallback((e: PointerEvent<HTMLElement>) => {
     if (!canTiltRef.current || e.pointerType !== "mouse") return;
     const card = e.currentTarget;
     const rect = card.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
 
-    const nx = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 .. 0.5
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    const rotateY = gsap.utils.clamp(-4, 4, nx * 8);
-    const rotateX = gsap.utils.clamp(-4, 4, -ny * 8);
+    const rotateY = gsap.utils.clamp(-3.5, 3.5, nx * 7);
+    const rotateX = gsap.utils.clamp(-3.5, 3.5, -ny * 7);
 
     gsap.to(card, {
       rotateX,
       rotateY,
-      y: -6,
+      y: -4,
       transformPerspective: 900,
       duration: 0.28,
       ease: "power2.out",
@@ -50,7 +54,7 @@ export function ChallengesSection({ copy }: ChallengesSectionProps) {
       rotateX: 0,
       rotateY: 0,
       y: 0,
-      duration: 0.45,
+      duration: 0.42,
       ease: "power3.out",
       overwrite: "auto",
     });
@@ -59,9 +63,10 @@ export function ChallengesSection({ copy }: ChallengesSectionProps) {
   useLayoutEffect(() => {
     const section = sectionRef.current;
     const runway = runwayRef.current;
+    const stage = stageRef.current;
     const header = headerRef.current;
-    const grid = gridRef.current;
-    if (!section || !runway || !header || !grid) return;
+    const arena = arenaRef.current;
+    if (!section || !runway || !stage || !header || !arena) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const pointerFine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -69,237 +74,216 @@ export function ChallengesSection({ copy }: ChallengesSectionProps) {
 
     const headingLines = gsap.utils.toArray<HTMLElement>(".builstry-ch-h2-line", header);
     const subLines = gsap.utils.toArray<HTMLElement>(".builstry-ch-sub-line", header);
-    const slots = gsap.utils.toArray<HTMLElement>(".builstry-challenge-slot", grid);
-    const spotlights = gsap.utils.toArray<HTMLElement>(".builstry-challenge-spotlight", grid);
-    const mediaImgs = gsap.utils.toArray<HTMLElement>(".builstry-challenge-media img", grid);
+    const slots = gsap.utils.toArray<HTMLElement>(".builstry-challenge-slot", arena);
+    const cards = gsap.utils.toArray<HTMLElement>(".builstry-challenge-card", arena);
     if (!slots.length) return;
 
     if (prefersReducedMotion) {
-      gsap.set([...headingLines, ...subLines], { yPercent: 0, opacity: 1, clipPath: "inset(0% 0% 0% 0%)" });
-      gsap.set(slots, { x: 0, y: 0, opacity: 1, scale: 1 });
-      gsap.set(spotlights, { opacity: 1, scale: 1 });
-      gsap.set(mediaImgs, { clipPath: "inset(0% 0% 0% 0%)", scale: 1 });
+      gsap.set([...headingLines, ...subLines], {
+        yPercent: 0,
+        opacity: 1,
+        clipPath: "inset(0% 0% 0% 0%)",
+      });
+      gsap.set(stage, { opacity: 1, scale: 1, y: 0 });
+      gsap.set(slots, { x: 0, y: 0, opacity: 1, scale: 1, rotation: 0 });
       return;
     }
 
     const ctx = gsap.context(() => {
-      // 1. Animation One: Heading Mask Reveal
+      // 1. Hero-to-Logistics Scrubbed Section & Heading Reveal
+      gsap.set(stage, { opacity: 0.18, y: 42, scale: 0.96 });
       gsap.set([...headingLines, ...subLines], {
-        yPercent: 100,
+        yPercent: 55,
         opacity: 0,
         clipPath: "inset(0% 0% 100% 0%)",
       });
 
-      const headTl = gsap.timeline({
+      const introTl = gsap.timeline({
         scrollTrigger: {
-          trigger: header,
-          start: "top 82%",
-          once: true,
+          trigger: section,
+          start: "top 95%",
+          end: "top 26%",
+          scrub: 0.35,
           invalidateOnRefresh: true,
         },
       });
 
-      headTl
-        .to(headingLines, {
-          yPercent: 0,
-          opacity: 1,
-          clipPath: "inset(0% 0% 0% 0%)",
-          duration: 0.85,
-          stagger: 0.1,
-          ease: "power3.out",
-        })
+      introTl
+        .to(
+          stage,
+          { opacity: 1, y: 0, scale: 1, duration: 0.72, ease: "power2.out" },
+          0
+        )
+        .to(
+          headingLines,
+          {
+            yPercent: 0,
+            opacity: 1,
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 0.58,
+            stagger: 0.1,
+            ease: "power3.out",
+          },
+          0.1
+        )
         .to(
           subLines,
           {
             yPercent: 0,
             opacity: 1,
             clipPath: "inset(0% 0% 0% 0%)",
-            duration: 0.72,
+            duration: 0.52,
             stagger: 0.08,
             ease: "power3.out",
           },
-          "-=0.45"
+          0.26
         );
 
+      // 2. Coordinated Dropping Cards Stack Sequence (1 -> 2 -> 3 -> 4 -> 5)
       const mm = gsap.matchMedia();
 
-      // Desktop (3+2) & Tablet (2+2+1)
       mm.add(
         {
-          isDesktop: "(min-width: 1024px)",
-          isTablet: "(min-width: 768px) and (max-width: 1023px)",
+          isDesktop: "(min-width: 768px)",
+          isMobile: "(max-width: 767px)",
         },
         (mediaCtx) => {
-          const { isDesktop } = mediaCtx.conditions as { isDesktop: boolean; isTablet: boolean };
-          const row1Offsets = isDesktop ? [-72, 48, 72] : [-42, 42, -42];
-          const row2Offsets = isDesktop ? [-64, 64] : [42, -42];
-
-          // Animation Two: Horizontal Card Entrance (Row 1 alternating, Row 2 slight delay)
-          slots.forEach((slot, idx) => {
-            const xOff = idx < 3 ? row1Offsets[idx] : row2Offsets[idx - 3];
-            gsap.set(slot, { x: xOff, opacity: 0, scale: 0.94 });
-          });
-
-          // Animation Three: Illustration Image Mask Reveal initial state
-          gsap.set(mediaImgs, {
-            clipPath: "inset(100% 0% 0% 0%)",
-            scale: 1.12,
-          });
-
-          const enterTl = gsap.timeline({
-            scrollTrigger: {
-              trigger: grid,
-              start: "top 78%",
-              once: true,
-              invalidateOnRefresh: true,
-            },
-          });
-
-          enterTl
-            .to(
-              slots.slice(0, 3),
-              {
-                x: 0,
-                opacity: 1,
-                scale: 1,
-                duration: 0.85,
-                stagger: 0.14,
-                ease: "power3.out",
-                clearProps: "transform",
-              },
-              0
-            )
-            .to(
-              mediaImgs.slice(0, 3),
-              {
-                clipPath: "inset(0% 0% 0% 0%)",
-                scale: 1,
-                duration: 0.85,
-                stagger: 0.14,
-                ease: "power3.out",
-              },
-              0.12
-            )
-            .to(
-              slots.slice(3),
-              {
-                x: 0,
-                opacity: 1,
-                scale: 1,
-                duration: 0.85,
-                stagger: 0.14,
-                ease: "power3.out",
-                clearProps: "transform",
-              },
-              0.28
-            )
-            .to(
-              mediaImgs.slice(3),
-              {
-                clipPath: "inset(0% 0% 0% 0%)",
-                scale: 1,
-                duration: 0.85,
-                stagger: 0.14,
-                ease: "power3.out",
-              },
-              0.4
-            );
-
-          // Animation Four: Active Card Spotlight Focus (bidirectional scrub, zero React state)
-          let lastActiveIdx = -1;
-          const setSpotlight = (activeIdx: number) => {
-            if (activeIdx === lastActiveIdx) return;
-            lastActiveIdx = activeIdx;
-            spotlights.forEach((sp, i) => {
-              const isActive = activeIdx === i;
-              sp.classList.toggle("is-spotlight", isActive);
-              if (activeIdx < 0) {
-                gsap.to(sp, { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out", overwrite: "auto" });
-              } else {
-                gsap.to(sp, {
-                  opacity: isActive ? 1 : 0.78,
-                  scale: isActive ? 1.02 : 0.985,
-                  duration: 0.38,
-                  ease: "power2.out",
-                  overwrite: "auto",
-                });
-              }
-            });
+          const { isMobile } = mediaCtx.conditions as {
+            isDesktop: boolean;
+            isMobile: boolean;
           };
 
-          ScrollTrigger.create({
-            trigger: runway,
-            start: "top 35%",
-            end: "bottom 55%",
-            scrub: true,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              const p = self.progress;
-              if (p <= 0.02 || p >= 0.98) {
-                setSpotlight(-1);
-              } else {
-                const idx = Math.min(spotlights.length - 1, Math.floor(p * spotlights.length));
-                setSpotlight(idx);
-              }
-            },
-            onLeave: () => setSpotlight(-1),
-            onLeaveBack: () => setSpotlight(-1),
+          const dropStartY = isMobile ? -380 : -460;
+          const baseLandingY = isMobile ? 28 : 44;
+          const stackStepY = isMobile ? 7 : 11;
+          const scaleStep = isMobile ? 0.028 : 0.032;
+          const tiltFactor = isMobile ? 0.65 : 1;
+
+          slots.forEach((slot, idx) => {
+            gsap.set(slot, {
+              x: 0,
+              y: dropStartY,
+              scale: 1.06,
+              rotation: AIR_TILTS[idx % AIR_TILTS.length] * tiltFactor,
+              opacity: 0,
+              transformOrigin: "50% 45%",
+            });
+            const cardEl = cards[idx];
+            if (cardEl) {
+              gsap.set(cardEl, {
+                boxShadow: "0 36px 76px rgba(28, 29, 35, 0.22)",
+              });
+            }
           });
 
-          // Animation Six: Smooth Section Exit (scale-down & fade out, reversible)
-          gsap.to(spotlights, {
-            scale: 0.93,
-            opacity: 0.2,
-            ease: "none",
-            stagger: 0.03,
+          // Timeline duration = 5.4s normalized (each card drop = 1.0s segment, spaced 0.94s apart + 0.7s hold)
+          const stepDur = 1.0;
+          const stepGap = 0.94;
+          const stackTl = gsap.timeline({
             scrollTrigger: {
               trigger: runway,
-              start: "bottom 82%",
-              end: "bottom 22%",
-              scrub: 0.65,
+              start: "top top",
+              end: () => `+=${Math.max(1, runway.offsetHeight - stage.offsetHeight)}`,
+              scrub: 0.4,
               invalidateOnRefresh: true,
+              onUpdate: () => {
+                // Keep pointer events responsive on visible landed cards
+                slots.forEach((slot) => {
+                  const op = Number(gsap.getProperty(slot, "opacity") || 0);
+                  slot.style.pointerEvents = op > 0.6 ? "auto" : "none";
+                });
+              },
             },
           });
+
+          slots.forEach((slot, idx) => {
+            const t0 = idx * stepGap;
+            const cardEl = cards[idx];
+            const restRot = REST_ROTATIONS[idx % REST_ROTATIONS.length] * tiltFactor;
+
+            // Fade in smoothly as card enters below top arena clip edge
+            stackTl.to(
+              slot,
+              {
+                opacity: 1,
+                duration: 0.18,
+                ease: "power1.out",
+              },
+              t0
+            );
+
+            // Controlled drop with subtle overshoot cushion (+8px) & depth scale compression
+            stackTl.to(
+              slot,
+              {
+                y: baseLandingY + 8,
+                scale: 0.988,
+                rotation: restRot * 0.45,
+                duration: 0.72 * stepDur,
+                ease: "power2.inOut",
+              },
+              t0
+            );
+
+            // Tactile spring settle into stack slot
+            stackTl.to(
+              slot,
+              {
+                y: baseLandingY,
+                scale: 1,
+                rotation: restRot,
+                duration: 0.28 * stepDur,
+                ease: "power2.out",
+              },
+              t0 + 0.72 * stepDur
+            );
+
+            // Dynamic shadow transition from airborne glow to crisp deck contact shadow
+            if (cardEl) {
+              stackTl
+                .to(
+                  cardEl,
+                  {
+                    boxShadow: "0 20px 44px rgba(28, 29, 35, 0.14)",
+                    duration: 0.72 * stepDur,
+                    ease: "power2.inOut",
+                  },
+                  t0
+                )
+                .to(
+                  cardEl,
+                  {
+                    boxShadow: "0 14px 30px rgba(28, 29, 35, 0.09)",
+                    duration: 0.28 * stepDur,
+                    ease: "power2.out",
+                  },
+                  t0 + 0.72 * stepDur
+                );
+            }
+
+            // Compress previously landed cards neatly into layered depth behind newly arriving card
+            for (let prev = 0; prev < idx; prev++) {
+              const depth = idx - prev;
+              const targetScale = Math.max(0.84, 1 - depth * scaleStep);
+              const targetY = Math.max(0, baseLandingY - depth * stackStepY);
+
+              stackTl.to(
+                slots[prev],
+                {
+                  y: targetY,
+                  scale: targetScale,
+                  duration: 0.65 * stepDur,
+                  ease: "power2.out",
+                },
+                t0 + 0.25 * stepDur
+              );
+            }
+          });
+
+          // Brief trailing hold before sticky release so user can appreciate completed 5-card stack
+          stackTl.to({}, { duration: 0.65 });
         }
       );
-
-      // Mobile: vertical stack, subtle directional entrance & image mask reveal
-      mm.add("(max-width: 767px)", () => {
-        slots.forEach((slot, idx) => {
-          const img = mediaImgs[idx];
-          gsap.set(slot, { y: 48, opacity: 0, scale: 0.96 });
-          if (img) gsap.set(img, { clipPath: "inset(100% 0% 0% 0%)", scale: 1.12 });
-
-          const mTl = gsap.timeline({
-            scrollTrigger: {
-              trigger: slot,
-              start: "top 86%",
-              once: true,
-              invalidateOnRefresh: true,
-            },
-          });
-          mTl.to(slot, {
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 0.78,
-            ease: "power3.out",
-            clearProps: "transform",
-          });
-          if (img) {
-            mTl.to(
-              img,
-              {
-                clipPath: "inset(0% 0% 0% 0%)",
-                scale: 1,
-                duration: 0.78,
-                ease: "power3.out",
-              },
-              0.1
-            );
-          }
-        });
-      });
 
       return () => {
         mm.revert();
@@ -320,7 +304,7 @@ export function ChallengesSection({ copy }: ChallengesSectionProps) {
   return (
     <div ref={sectionRef} className="builstry-challenges-section" id="challenges">
       <div ref={runwayRef} className="builstry-challenges-runway">
-        <div className="builstry-challenges-stage">
+        <div ref={stageRef} className="builstry-challenges-stage">
           <div ref={headerRef} className="builstry-challenges-header">
             <h2 className="poppins-extrabold">
               <span className="builstry-ch-line-mask">
@@ -340,54 +324,59 @@ export function ChallengesSection({ copy }: ChallengesSectionProps) {
             </h2>
           </div>
 
-          <div ref={gridRef} className="builstry-challenges-grid">
+          <div ref={arenaRef} className="builstry-stack-arena">
             {copy.cards.map((card, idx) => {
               const accent = PILLAR_ACCENTS[idx % PILLAR_ACCENTS.length];
               const num = String(idx + 1).padStart(2, "0");
 
               return (
-                <div key={card.image} className="builstry-challenge-slot">
-                  <div
-                    className="builstry-challenge-spotlight"
-                    style={{ ["--card-accent" as string]: accent }}
+                <div
+                  key={card.image}
+                  className="builstry-challenge-slot"
+                  data-card-index={idx}
+                  style={
+                    {
+                      ["--card-accent" as string]: accent,
+                      zIndex: idx + 1,
+                    } as CSSProperties
+                  }
+                >
+                  <article
+                    className="builstry-challenge-card"
+                    onPointerMove={handleCardPointerMove}
+                    onPointerLeave={handleCardPointerLeave}
                   >
-                    <article
-                      className="builstry-challenge-card"
-                      onPointerMove={handleCardPointerMove}
-                      onPointerLeave={handleCardPointerLeave}
-                    >
-                      <div className="builstry-challenge-top">
-                        <span className="builstry-challenge-num poppins-extrabold">
-                          ({num})
-                        </span>
-                        <span
-                          className="builstry-challenge-dot"
-                          style={{ backgroundColor: accent }}
-                          aria-hidden="true"
-                        />
-                      </div>
+                    <div className="builstry-challenge-top">
+                      <span className="builstry-challenge-num poppins-extrabold">
+                        ({num})
+                      </span>
+                      <span
+                        className="builstry-challenge-dot"
+                        style={{ backgroundColor: accent }}
+                        aria-hidden="true"
+                      />
+                    </div>
 
-                      <div className="builstry-challenge-media">
-                        <img
-                          src={card.image}
-                          alt={card.titleLines.join(" ")}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </div>
+                    <div className="builstry-challenge-media">
+                      <img
+                        src={card.image}
+                        alt={card.titleLines.join(" ")}
+                        loading="eager"
+                        decoding="async"
+                      />
+                    </div>
 
-                      <div className="builstry-challenge-body">
-                        <h3 className="builstry-challenge-title instrument-serif-regular">
-                          {card.titleLines[0]}
-                          <br />
-                          {card.titleLines[1]}
-                        </h3>
-                        <p className="builstry-challenge-desc poppins-extrabold">
-                          {card.description}
-                        </p>
-                      </div>
-                    </article>
-                  </div>
+                    <div className="builstry-challenge-body">
+                      <h3 className="builstry-challenge-title instrument-serif-regular">
+                        {card.titleLines[0]}
+                        <br />
+                        {card.titleLines[1]}
+                      </h3>
+                      <p className="builstry-challenge-desc poppins-extrabold">
+                        {card.description}
+                      </p>
+                    </div>
+                  </article>
                 </div>
               );
             })}

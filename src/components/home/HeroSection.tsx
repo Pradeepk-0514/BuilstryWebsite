@@ -61,6 +61,7 @@ export function HeroSection({
   const pinWrapRef = useRef<HTMLDivElement | null>(null);
   const heroBodyRef = useRef<HTMLDivElement | null>(null);
   const heroInnerRef = useRef<HTMLDivElement | null>(null);
+  const heroGridRef = useRef<HTMLDivElement | null>(null);
   const textBlockRef = useRef<HTMLDivElement | null>(null);
   const visualWrapRef = useRef<HTMLDivElement | null>(null);
   const videoMaskRef = useRef<HTMLDivElement | null>(null);
@@ -550,9 +551,33 @@ export function HeroSection({
 
       gsap.ticker.add(onTick);
 
+      // Seamless depth-based Hero-to-Logistics exit transition as Hero unpins
+      const heroGrid = heroGridRef.current;
+      const exitTl = heroGrid
+        ? gsap.timeline({
+            scrollTrigger: {
+              trigger: pinWrap,
+              start: () => "bottom bottom",
+              end: () => "bottom top",
+              scrub: 0.35,
+              invalidateOnRefresh: true,
+            },
+          })
+        : null;
+
+      if (exitTl && heroGrid) {
+        exitTl.fromTo(
+          heroGrid,
+          { scale: 1, y: 0, opacity: 1 },
+          { scale: 0.94, y: -36, opacity: 0.14, ease: "none" }
+        );
+      }
+
       return () => {
         gsap.ticker.remove(onTick);
         stopDriverPlayback();
+        exitTl?.scrollTrigger?.kill();
+        exitTl?.kill();
         masterTl.scrollTrigger?.kill();
         masterTl.kill();
       };
@@ -572,18 +597,8 @@ export function HeroSection({
       <div ref={pinWrapRef} className="builstry-hero-pin-wrap">
         <div ref={heroPlaceholderRef} className="mp-hero-placeholder" />
         <div ref={heroBodyRef} className="mp-hero-body builstry-hero-body">
-          <div
-            ref={heroInnerRef}
-            className="prlx mp-hero-inner builstry-hero-inner"
-            data-begin="100%"
-            data-someonesborders=".mp-hero-placeholder"
-          >
-            <div
-              className="prlx mp-hero-inner-wrap builstry-hero-grid"
-              data-begin="100%"
-              data-someonesborders=".mp-hero-placeholder"
-              data-scale="1.03, 1.03, 1"
-            >
+          <div ref={heroInnerRef} className="mp-hero-inner builstry-hero-inner">
+            <div ref={heroGridRef} className="mp-hero-inner-wrap builstry-hero-grid">
               {/* Left Column: Pillar Labels, Headline, Paragraph & CTAs */}
               <div ref={textBlockRef} className="mp-hero-text-block builstry-hero-left">
                 <div className="builstry-pillar-pills" aria-label="Three Builstry pillars">

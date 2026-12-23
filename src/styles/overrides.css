@@ -4030,3 +4030,210 @@ h6,
     font-size: 15px;
   }
 }
+
+/* ============================================================================
+   6. Hero-to-Logistics Transition & Dropping Cards Stack (#challenges)
+   ============================================================================ */
+.builstry-hero-themed .builstry-hero-inner {
+  background-color: var(--hero-bg, #FAEBD3);
+  transition: none;
+}
+
+.builstry-hero-themed .builstry-hero-grid {
+  transform-origin: 50% 45%;
+  will-change: transform, opacity;
+}
+
+.sub-section.section-pastel_ {
+  background-color: #F7F4E9;
+}
+
+.builstry-challenges-section {
+  position: relative;
+  width: 100%;
+  padding-bottom: 0;
+  overflow: visible;
+}
+
+.builstry-challenges-runway {
+  position: relative;
+  height: 460vh;
+  min-height: 460vh;
+  width: 100%;
+}
+
+.builstry-challenges-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  transform-origin: 50% 45%;
+  will-change: transform, opacity;
+}
+
+.builstry-challenges-header {
+  position: relative;
+  z-index: 20;
+  flex: 0 0 auto;
+  padding-top: clamp(78px, 9.2svh, 98px);
+  margin-bottom: clamp(10px, 1.8svh, 24px);
+}
+
+.builstry-stack-arena {
+  position: relative;
+  z-index: 5;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  place-items: start center;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30px, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 30px, #000 100%);
+  padding: 14px 0 clamp(28px, 4.5svh, 52px);
+  box-sizing: border-box;
+}
+
+.builstry-challenge-slot {
+  grid-area: 1 / 1;
+  position: relative;
+  width: min(440px, 100%);
+  min-width: 0;
+  display: flex;
+  flex: none;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.builstry-challenge-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  height: clamp(350px, 52svh, 475px);
+  background-color: var(--ivory);
+  color: var(--ink);
+  border: 1px solid rgba(56, 39, 31, 0.14);
+  border-radius: 1.5rem;
+  padding: clamp(14px, 1.6vw, 22px);
+  box-sizing: border-box;
+  transform-style: preserve-3d;
+  transition: border-color 0.28s ease;
+  will-change: transform, box-shadow;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .builstry-challenge-slot:hover .builstry-challenge-card {
+    border-color: var(--card-accent, var(--ink));
+  }
+  .builstry-challenge-slot:hover .builstry-challenge-num {
+    color: var(--ink);
+  }
+}
+
+.builstry-challenge-card .builstry-challenge-media {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  aspect-ratio: auto;
+  background: #ffffff;
+  margin-bottom: clamp(10px, 1.4svh, 18px);
+}
+
+.builstry-challenge-card .builstry-challenge-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.builstry-challenge-card .builstry-challenge-body {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .builstry-challenges-runway {
+    height: 410vh;
+    min-height: 410vh;
+  }
+
+  .builstry-challenge-slot {
+    width: min(420px, 78vw);
+  }
+
+  .builstry-challenge-card {
+    height: clamp(360px, 48svh, 455px);
+  }
+}
+
+@media (max-width: 767px) {
+  .builstry-challenges-runway {
+    height: 360svh;
+    min-height: 360svh;
+  }
+
+  .builstry-challenges-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+
+  .builstry-challenges-header {
+    padding-top: clamp(64px, 8.5svh, 82px);
+    margin-bottom: clamp(8px, 1.4svh, 16px);
+  }
+
+  .builstry-stack-arena {
+    padding: 12px 0 24px;
+  }
+
+  .builstry-challenge-slot {
+    width: min(350px, 100%);
+  }
+
+  .builstry-challenge-card {
+    height: clamp(340px, 53svh, 430px);
+    padding: 14px 16px 16px;
+  }
+
+  .builstry-challenge-title {
+    font-size: clamp(1.38rem, 5.2vw, 1.8rem);
+  }
+
+  .builstry-challenge-desc {
+    font-size: clamp(12.5px, 3.3vw, 14px);
+    line-height: 1.38;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .builstry-challenges-runway {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .builstry-challenges-stage {
+    position: relative !important;
+    top: auto !important;
+    height: auto !important;
+  }
+
+  .builstry-stack-arena {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    overflow: visible;
+    padding: 16px 0 36px;
+  }
+
+  .builstry-challenge-slot {
+    width: min(360px, 100%);
+    pointer-events: auto;
+  }
+}
